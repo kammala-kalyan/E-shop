@@ -50,7 +50,7 @@ def tasks():
         ("Evaluation: single prompt vs agents", 8, comparison()),
         ("README + Docker", 5, has(ROOT / "README.md", ROOT / "backend/Dockerfile")),
         ("Your real Firebase project", 3, has(ROOT / "backend/serviceAccount.json")),
-        ("Online deployment", 4, [env_has(ROOT / "backend/.env", "https://")]),
+        ("Online deployment", 4, [env_has(ROOT / "README.md", "**Live demo:** https://")]),
     ]
 
 

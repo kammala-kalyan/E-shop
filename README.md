@@ -2,6 +2,8 @@
 
 An e-commerce demo where AI agents write each product page from the merchant's JSON, and every claim is checked against that JSON before it is published. Anything the data doesn't prove is sent back and rewritten.
 
+**Live demo:** https://e-shop-agents.vercel.app (the free server sleeps when unused, so the first load can take about a minute)
+
 **Result on 30 products:** sentences with made-up content fell from **60%** (single prompt) to **2.4%** (agents), with all key facts still included. [See how it was measured](#evaluation).
 
 ## How it works
