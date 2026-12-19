@@ -20,15 +20,17 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   async function signIn(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
+    const user = String(form.get("email")).trim();
     setBusy(true);
     setError("");
     try {
-      await signInWithEmailAndPassword(auth, String(form.get("email")), String(form.get("password")));
+      // Firebase needs an email, so a plain username gets a placeholder domain.
+      await signInWithEmailAndPassword(auth, user.includes("@") ? user : `${user}@example.com`, String(form.get("password")));
     } catch (err) {
       const code = (err as { code?: string }).code ?? "";
       setError(code === "auth/network-request-failed" ? "Can't reach the sign-in service. Check your connection."
         : code === "auth/too-many-requests" ? "Too many attempts. Wait a few minutes and try again."
-        : "That email and password don't match an account.");
+        : "That username and password don't match an account.");
     }
     setBusy(false);
   }
@@ -39,7 +41,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
     return (
       <form className="sign-in" onSubmit={signIn}>
         <h1>Admin sign-in</h1>
-        <label>Email<input name="email" type="email" autoComplete="username" required /></label>
+        <label>Username or email<input name="email" autoComplete="username" autoCapitalize="none" required /></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
         {error && <p className="notice bad" role="alert">{error}</p>}
         <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
