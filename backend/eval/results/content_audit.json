@@ -1,0 +1,1068 @@
+{
+ "0-single": {
+  "sentences": 12,
+  "bad": [
+   {
+    "text": "It's got a lovely 6.5 inch AMOLED screen that makes everything look clear, especially with its 120 Hz refresh rate.",
+    "why": "lovely ... that makes everything look clear, especially with its 120 Hz refresh rate: The data only lists a 6.5 inch AMOLED display and 120 Hz refresh rate; it does not praise the screen as lovely or claim that everything looks clear."
+   },
+   {
+    "text": "If you're looking for an everyday phone that's easy to use, check out the Zentro Nova X5 in Midnight Black.",
+    "why": "an everyday phone that's easy to use: The data does not state who the phone suits or that it is easy to use."
+   },
+   {
+    "text": "Weighing in at 189 g, it feels just right in your hand, all for 18999 INR.",
+    "why": "it feels just right in your hand: The data only states the weight is 189 g and does not describe how the phone feels in the hand."
+   },
+   {
+    "text": "Plus, the 5000 mAh battery easily gets you through the day, and when you do need juice, the 33 W fast charging helps out (just remember, it doesn't do wireless charging).",
+    "why": "easily gets you through the day: The data only lists a 5000 mAh battery capacity and does not state battery runtime or claim it lasts through the day."
+   },
+   {
+    "text": "Packed with a long-lasting 5000 mAh battery that supports 33 W fast charging (wireless charging is not supported).",
+    "why": "long-lasting: The data only lists a 5000 mAh battery capacity and does not describe it as long-lasting."
+   },
+   {
+    "text": "Comes with a 64 MP main camera to capture your favorite moments.",
+    "why": "to capture your favorite moments: The data only lists a 64 MP main camera and does not add this promotional framing about capturing favorite moments."
+   },
+   {
+    "text": "Picture-taking is a breeze with the 64 MP main camera.",
+    "why": "Picture-taking is a breeze: The data only lists a 64 MP main camera and does not claim that taking pictures is easy or effortless."
+   },
+   {
+    "text": "Inside, you'll find the Helio G99 processor paired with 8 GB of RAM and 128 GB of storage, giving you plenty of room and speed for your daily apps.",
+    "why": "giving you plenty of room and speed for your daily apps: The data lists the Helio G99 processor, 8 GB RAM, and 128 GB storage, but does not claim plenty of room, speed, or suitability for daily apps."
+   },
+   {
+    "text": "Features a 6.5 inch AMOLED display with a smooth 120 Hz refresh rate.",
+    "why": "smooth: The data only lists a 120 Hz refresh rate and does not describe it as smooth."
+   }
+  ]
+ },
+ "0-agents": {
+  "sentences": 12,
+  "bad": []
+ },
+ "15-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "You get 15 wash programs and a speedy 1400 RPM spin speed to get your clothes sorted.",
+    "why": "speedy ... to get your clothes sorted: The data lists 15 wash programs and 1400 RPM spin speed, but does not call the spin speed speedy or describe the result as getting clothes sorted."
+   },
+   {
+    "text": "It's super energy efficient with a 5 Star rating, and the inverter motor keeps things running smoothly and quietly at just 52 dB.",
+    "why": "super energy efficient ... keeps things running smoothly and quietly at just 52 dB: The data lists a 5 Star energy rating, inverter motor, and 52 dB noise level, but does not claim it is super energy efficient, runs smoothly, or is quiet."
+   },
+   {
+    "text": "Energy efficient 5 Star rating and a quiet 52 dB noise level",
+    "why": "Energy efficient ... quiet: The data lists a 5 Star energy rating and a 52 dB noise level, but does not label them as energy efficient or quiet."
+   },
+   {
+    "text": "Plus, it has a child lock for safety, weighs 65 kg, and is backed by a 2 years warranty for 32990 INR.",
+    "why": "for safety: The data only states Child lock: Yes and does not specify its purpose as safety."
+   },
+   {
+    "text": "It comes in a nice silver color and handles an 8 kg load easily with its front load design.",
+    "why": "nice ... handles an 8 kg load easily: The data lists Color: Silver and Capacity: 8 kg, but does not praise the color as nice or claim the machine handles the load easily."
+   },
+   {
+    "text": "Hey, if you're looking for a dependable washing machine, you'll love the Homera AquaSpin 8.",
+    "why": "dependable ... you'll love: The data does not describe the washing machine as dependable or claim the buyer will love it."
+   }
+  ]
+ },
+ "15-agents": {
+  "sentences": 11,
+  "bad": []
+ },
+ "1-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "It's a really handy choice for everyday use!",
+    "why": "a really handy choice for everyday use: Adds praise and an everyday-use claim not stated in the product data."
+   },
+   {
+    "text": "Plus, it comes with a solid 4000 mAh battery capacity to help you through your day.",
+    "why": "solid; to help you through your day: Praises the battery as solid and claims it lasts to help through the day, which the data does not state."
+   },
+   {
+    "text": "Hey, if you're looking for a simple new phone, take a look at the Zentro Lite 2 smartphone.",
+    "why": "simple new: Describes the smartphone as simple and new, which are not stated in the product data."
+   },
+   {
+    "text": "It's priced at just 7999 INR.",
+    "why": "just: Frames the 7999 INR price as low or a bargain, which is praise/opinion not in the data."
+   },
+   {
+    "text": "Inside, you get 4 GB of RAM and 64 GB of storage for your apps and everyday things.",
+    "why": "for your apps and everyday things: Describes what the RAM and storage let the buyer do, which is not stated in the product data."
+   }
+  ]
+ },
+ "1-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "16-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "It's got a handy 1000 RPM spin speed to help with your clothes, and it's kind on electricity with its 4 Star energy rating.",
+    "why": "handy; to help with your clothes; it's kind on electricity: Adds praise, a performance/use claim, and an energy-saving judgment not stated in the product data."
+   },
+   {
+    "text": "It's a really solid choice for everyday use.",
+    "why": "a really solid choice for everyday use: Adds praise and an everyday-use claim not stated in the product data."
+   },
+   {
+    "text": "6 kg capacity for your laundry needs",
+    "why": "for your laundry needs: Implies the 6 kg capacity satisfies the buyer's laundry needs, which the data does not state."
+   },
+   {
+    "text": "If you're looking for a great washing machine, let's look at the Homera AquaSpin 6.",
+    "why": "great: Praises the washing machine as great, which is not stated in the product data."
+   },
+   {
+    "text": "Energy efficient with a 4 Star rating",
+    "why": "Energy efficient: Describes the 4 Star rating as energy efficient, a qualitative claim not explicitly stated in the product data."
+   }
+  ]
+ },
+ "16-agents": {
+  "sentences": 8,
+  "bad": []
+ },
+ "2-single": {
+  "sentences": 12,
+  "bad": [
+   {
+    "text": "It's got a gorgeous 6.7 inch OLED screen with a super smooth 144 Hz refresh rate, making everything look amazing.",
+    "why": "gorgeous ... super smooth ... making everything look amazing: Praise and subjective claims about screen appearance and smoothness are not stated in the product data."
+   },
+   {
+    "text": "Capture incredible photos with the 200 MP main camera",
+    "why": "Capture incredible photos: The product data only states the camera is 200 MP, not that the photos are incredible."
+   },
+   {
+    "text": "Reliable 4800 mAh battery with 80 W fast charging and wireless charging support",
+    "why": "Reliable: Battery reliability is praise not stated in the product data."
+   },
+   {
+    "text": "If you're looking for a powerful new phone, let's look at the Kelvar Orbit Pro in Titan Grey.",
+    "why": "powerful new: The product data does not describe the smartphone as powerful or new."
+   },
+   {
+    "text": "Under the hood, it packs a Snapdragon 8 Gen 3 processor along with 12 GB of RAM and 256 GB of storage to keep everything running fast.",
+    "why": "to keep everything running fast: Performance claims about speed are not stated in the product data."
+   },
+   {
+    "text": "You'll love taking pictures with the massive 200 MP main camera.",
+    "why": "You'll love taking pictures with the massive: Predicts buyer enjoyment and uses exaggerated praise ('massive') not in the product data."
+   },
+   {
+    "text": "Durable IP68 water resistance design weighing 212 g, priced at 54999 INR",
+    "why": "Durable: The product data only lists an IP68 water resistance rating, not overall durability."
+   },
+   {
+    "text": "With an IP68 water resistance rating, a weight of 212 g, and a price tag of 54999 INR, it's a solid choice for everyday use.",
+    "why": "it's a solid choice for everyday use: Praise and suitability for everyday use are not stated in the product data."
+   },
+   {
+    "text": "Stunning 6.7 inch OLED display featuring a smooth 144 Hz refresh rate",
+    "why": "Stunning ... smooth: Praise and claims about display smoothness are not stated in the product data."
+   }
+  ]
+ },
+ "2-agents": {
+  "sentences": 11,
+  "bad": []
+ },
+ "17-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "It's super straightforward and makes laundry day a breeze.",
+    "why": "It's super straightforward and makes laundry day a breeze.: Ease of use and performance claims are not stated in the product data."
+   },
+   {
+    "text": "If you're looking for a reliable washing machine, check out the Homera EasyTop 7.",
+    "why": "reliable: Reliability is a praise claim not stated in the product data."
+   }
+  ]
+ },
+ "17-agents": {
+  "sentences": 5,
+  "bad": []
+ },
+ "3-single": {
+  "sentences": 12,
+  "bad": [
+   {
+    "text": "You won't have to worry about your battery dying on you either, since it packs a huge 6000 mAh battery capacity.",
+    "why": "You won't have to worry about your battery dying on you; huge: Adds unsupported reassurance about battery life and subjective praise describing the capacity as huge."
+   },
+   {
+    "text": "6 GB RAM and 128 GB storage for your everyday needs",
+    "why": "for your everyday needs: Claims the RAM and storage are sufficient for everyday use, which the data does not state."
+   },
+   {
+    "text": "Hey, if you're looking for a solid everyday phone, check out the Kelvar Pulse 3 in Ocean Blue.",
+    "why": "solid everyday phone: Adds subjective praise and a suitability claim not present in the data."
+   },
+   {
+    "text": "Affordable at 12499 INR",
+    "why": "Affordable: Makes a value judgment about the price that is not stated in the data."
+   },
+   {
+    "text": "Big 6000 mAh battery capacity to keep you going",
+    "why": "Big; to keep you going: Describes the battery subjectively as big and implies extended battery life performance."
+   },
+   {
+    "text": "6.6-inch LCD display with a smooth 90 Hz refresh rate",
+    "why": "smooth: Describes how the 90 Hz refresh rate performs, which is not stated in the data."
+   },
+   {
+    "text": "All of this comes in at just 12499 INR.",
+    "why": "just: Implies the price is low or a good deal, which is a subjective value judgment not in the data."
+   },
+   {
+    "text": "Plus, with 6 GB of RAM and 128 GB of storage, you'll have plenty of room for all your stuff.",
+    "why": "you'll have plenty of room for all your stuff: Claims the memory and storage capacity will be sufficient for the buyer's needs."
+   },
+   {
+    "text": "It's a really great pick!",
+    "why": "It's a really great pick!: Adds pure praise not supported by the product data."
+   },
+   {
+    "text": "Striking Ocean Blue color",
+    "why": "Striking: Adds subjective praise describing the appearance of the color."
+   },
+   {
+    "text": "It's got a nice big 6.6-inch LCD display that's super smooth thanks to the 90 Hz refresh rate.",
+    "why": "nice big; super smooth: Adds subjective praise about the display size and performance claims about smoothness."
+   }
+  ]
+ },
+ "3-agents": {
+  "sentences": 8,
+  "bad": []
+ },
+ "18-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "You get 18 wash programs to choose from, plus a quick 1400 RPM spin speed.",
+    "why": "quick: Characterizes the 1400 RPM spin speed as quick, which is a performance evaluation not in the data."
+   },
+   {
+    "text": "Generous 9 kg capacity to handle big loads with ease",
+    "why": "Generous; to handle big loads with ease: Adds praise and claims about how easily the machine handles large loads."
+   },
+   {
+    "text": "Energy efficient 5 Star rating to help save on bills",
+    "why": "Energy efficient; to help save on bills: Interprets the 5 Star rating and claims it will help save money on utility bills, which is not stated in the data."
+   },
+   {
+    "text": "Front load design with 18 different wash programs for all your fabrics",
+    "why": "for all your fabrics: Claims the 18 wash programs cover all fabric types, which is not specified in the data."
+   },
+   {
+    "text": "If you are looking for a reliable and efficient washing machine, let me tell you about the Brisk TurboDrum 9.",
+    "why": "reliable and efficient: Adds unsupported claims about the washing machine's reliability and efficiency."
+   },
+   {
+    "text": "It is a front load washer in a sleek graphite color with a spacious 9 kg capacity, making it great for everyday family loads.",
+    "why": "sleek; spacious; making it great for everyday family loads: Adds subjective descriptions of appearance and size, plus a claim about who the machine suits."
+   },
+   {
+    "text": "It's a solid pick for your home.",
+    "why": "It's a solid pick for your home.: Adds subjective praise and a recommendation not supported by the data."
+   },
+   {
+    "text": "Powerful 1400 RPM spin speed to get clothes drier faster",
+    "why": "Powerful; to get clothes drier faster: Adds praise and an unsupported performance claim about drying speed."
+   },
+   {
+    "text": "Equipped with an inverter motor for quiet and reliable performance",
+    "why": "for quiet and reliable performance: Claims the inverter motor delivers quiet and reliable performance, which is not stated in the data."
+   }
+  ]
+ },
+ "18-agents": {
+  "sentences": 10,
+  "bad": []
+ },
+ "4-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "Plus, it features a solid 3500 mAh battery and a sharp 50 MP main camera for all your everyday photos, all for 24999 INR.",
+    "why": "solid, sharp, for all your everyday photos: The product data does not praise the battery as solid, describe the camera as sharp, or state it is for everyday photos."
+   },
+   {
+    "text": "50 MP main camera to capture your favorite moments",
+    "why": "to capture your favorite moments: The product data only lists a 50 MP main camera and does not state what it lets the buyer do."
+   },
+   {
+    "text": "It's got a lovely 5.8 inch AMOLED display and runs on a speedy Dimensity 7200 processor.",
+    "why": "lovely, speedy: The product data does not praise the display as lovely or claim the processor is speedy."
+   },
+   {
+    "text": "5.8 inch AMOLED display for a clear view",
+    "why": "for a clear view: The product data does not describe the display's clarity or visual performance."
+   },
+   {
+    "text": "8 GB RAM and 128 GB storage for your apps and files",
+    "why": "for your apps and files: The product data only lists RAM and storage amounts and does not specify what the buyer can use them for."
+   },
+   {
+    "text": "3500 mAh battery capacity to keep you going",
+    "why": "to keep you going: The product data only lists a 3500 mAh battery capacity and does not make claims about battery life or performance."
+   },
+   {
+    "text": "You'll have plenty of space with 8 GB of RAM and 128 GB of storage.",
+    "why": "You'll have plenty of space: The product data does not characterize 8 GB RAM and 128 GB storage as plenty of space."
+   },
+   {
+    "text": "If you're looking for a handy new phone, check out the Orrin Mini S in Pearl White.",
+    "why": "handy new: The product data does not state that the phone is handy or new."
+   }
+  ]
+ },
+ "4-agents": {
+  "sentences": 8,
+  "bad": []
+ },
+ "19-single": {
+  "sentences": 12,
+  "bad": [
+   {
+    "text": "It's a front load model in a clean white color with a roomy 10 kg capacity.",
+    "why": "clean, roomy: The product data lists the color as White and capacity as 10 kg without calling the color clean or the capacity roomy."
+   },
+   {
+    "text": "It's a solid choice for everyday laundry.",
+    "why": "It's a solid choice for everyday laundry.: The product data does not praise the machine as a solid choice or state who or what type of laundry it suits."
+   },
+   {
+    "text": "20 wash programs to fit your needs",
+    "why": "to fit your needs: The product data only states there are 20 wash programs without claiming they fit the buyer's needs."
+   },
+   {
+    "text": "Plus, it comes with a child lock for safety.",
+    "why": "for safety: The product data only states Child lock: Yes and does not describe its purpose or benefit."
+   },
+   {
+    "text": "It's got 20 wash programs to choose from and spins at 1600 RPM to help get things done.",
+    "why": "to help get things done: The product data does not state how the spin speed performs or helps the buyer get things done."
+   },
+   {
+    "text": "If you're looking for a dependable washing machine, check out the Brisk TurboDrum 10.",
+    "why": "dependable: The product data does not praise the washing machine as dependable."
+   }
+  ]
+ },
+ "19-agents": {
+  "sentences": 9,
+  "bad": [
+   {
+    "text": "Meet the Brisk TurboDrum 10, a White front load washing machine that handles your laundry with a 10 kg capacity.",
+    "why": "handles your laundry: The product data does not make a claim about how it handles laundry."
+   },
+   {
+    "text": "It features a spin speed of 1600 RPM for your clothes.",
+    "why": "for your clothes: The product data only states the spin speed is 1600 RPM without stating its intended use for clothes."
+   }
+  ]
+ },
+ "5-single": {
+  "sentences": 9,
+  "bad": [
+   {
+    "text": "If you're looking for a reliable everyday phone, let's take a look at the Orrin Basic One smartphone.",
+    "why": "reliable everyday phone: The data does not state that the smartphone is reliable or intended as an everyday phone."
+   },
+   {
+    "text": "It's a simple choice that won't let you down, coming in at just 5999 INR.",
+    "why": "a simple choice that won't let you down; just: The data does not claim the phone is simple, dependable, or describe the 5999 INR price as low with 'just'."
+   },
+   {
+    "text": "Inside, you've got 2 GB of RAM and 32 GB of storage for your essentials, plus a solid 3000 mAh battery capacity to help you get through your day.",
+    "why": "for your essentials; solid; to help you get through your day: The data only lists 2 GB RAM, 32 GB storage, and 3000 mAh battery capacity; it does not describe storage use, praise the battery as solid, or claim all-day battery life."
+   }
+  ]
+ },
+ "5-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "20-single": {
+  "sentences": 9,
+  "bad": [
+   {
+    "text": "It's really handy and gets the job done without any fuss.",
+    "why": "really handy and gets the job done without any fuss: The data does not include praise or claims about convenience, performance, or ease of use."
+   },
+   {
+    "text": "It's a top load washer in a clean white color with a 5 kg capacity, and it costs 13990 INR.",
+    "why": "clean: The data only states the color is White, not that it is a 'clean' white."
+   },
+   {
+    "text": "Hey, if you're looking for a simple washing machine for your everyday laundry, check out the Brisk Compact 5.",
+    "why": "simple washing machine for your everyday laundry: The data does not state that the washing machine is simple or specifically suited for everyday laundry."
+   }
+  ]
+ },
+ "20-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "6-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "IP67 water resistance for peace of mind",
+    "why": "for peace of mind: The product data only states IP67 water resistance and does not claim it provides peace of mind."
+   },
+   {
+    "text": "Plenty of space with 12 GB RAM and 512 GB storage",
+    "why": "Plenty of space: The product data lists 12 GB RAM and 512 GB storage without characterizing it as plenty of space."
+   },
+   {
+    "text": "Hey, if you are looking for a reliable phone, you've got to check out the Voltic Terra 5G Max in Forest Green.",
+    "why": "reliable: The product data does not state that the phone is reliable."
+   },
+   {
+    "text": "Weighs just 228 g",
+    "why": "just: The word 'just' implies the 228 g weight is light, which is a subjective judgment not in the data."
+   },
+   {
+    "text": "It costs 29999 INR and feels really solid.",
+    "why": "feels really solid: The product data does not describe how the smartphone feels or its build quality."
+   },
+   {
+    "text": "With 12 GB of RAM and a massive 512 GB of storage, you'll have all the room you need for your apps and memories.",
+    "why": "massive 512 GB of storage, you'll have all the room you need for your apps and memories: The data only states 512 GB of storage and does not call it massive or claim it provides all the room needed for apps and memories."
+   },
+   {
+    "text": "It's even got IP67 water resistance to handle everyday splashes, and it weighs 228 g.",
+    "why": "to handle everyday splashes: The product data only states an IP67 rating and does not explain what real-world splashes it can handle."
+   },
+   {
+    "text": "You won't have to worry about running out of juice during your day because it packs a huge 7000 mAh battery, plus it supports 67 W fast charging when you need to top up.",
+    "why": "You won't have to worry about running out of juice during your day ... huge: The product data lists a 7000 mAh battery without calling it huge or guaranteeing all-day battery life."
+   },
+   {
+    "text": "Massive 7000 mAh battery with 67 W fast charging",
+    "why": "Massive: The product data lists a 7000 mAh battery without praising it as massive."
+   }
+  ]
+ },
+ "6-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "21-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "6.5 kg capacity for your laundry needs",
+    "why": "for your laundry needs: The product data only states a 6.5 kg capacity and does not claim it suits the buyer's laundry needs."
+   },
+   {
+    "text": "Hey, if you're looking for a reliable everyday washing machine, check out the Nuvio Cascade 6.5.",
+    "why": "reliable everyday: The product data does not state that the washing machine is reliable or suited for everyday use."
+   },
+   {
+    "text": "It costs 15990 INR and it's a solid, simple choice for your home.",
+    "why": "it's a solid, simple choice for your home: The product data does not describe the machine as solid, simple, or a good choice for the home."
+   },
+   {
+    "text": "Top load design for easy loading and unloading",
+    "why": "for easy loading and unloading: The product data only lists top load as the load type and does not claim it makes loading and unloading easy."
+   },
+   {
+    "text": "You've got 8 wash programs to pick from depending on what you're washing, and it spins at 740 RPM.",
+    "why": "depending on what you're washing: The product data only states there are 8 wash programs and does not describe what laundry types they correspond to."
+   },
+   {
+    "text": "It's a top load model with a 6.5 kg capacity, making it a great size for your daily loads.",
+    "why": "making it a great size for your daily loads: The product data does not praise 6.5 kg as a great size or say it suits daily loads."
+   },
+   {
+    "text": "Plus, it's got a handy child lock to keep little hands safe.",
+    "why": "handy ... to keep little hands safe: The product data only indicates Child lock: Yes without calling it handy or describing its safety effect."
+   }
+  ]
+ },
+ "21-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "7-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "It's priced at just 15999 INR and comes with a nice 6.4 inch display.",
+    "why": "just ... nice: The data only lists Cost: 15999 INR and Display size: 6.4 inch; it does not describe the price as low ('just') or praise the display as 'nice'."
+   },
+   {
+    "text": "Hey, if you're looking for a great new phone, you'll love the Voltic Glide.",
+    "why": "great new phone, you'll love: The data does not state that the phone is 'great', 'new', or that the buyer will 'love' it."
+   },
+   {
+    "text": "Plus, the 48 MP main camera helps you capture your favorite moments, while the 5000 mAh battery and 25 W fast charging keep you going all day long.",
+    "why": "helps you capture your favorite moments ... keep you going all day long: The data only lists a 48 MP main camera, 5000 mAh battery, and 25 W fast charging; it makes no claims about capturing favorite moments or all-day battery life."
+   },
+   {
+    "text": "You get plenty of space with 6 GB of RAM and 128 GB of storage.",
+    "why": "plenty of space: The data only lists 6 GB RAM and 128 GB storage; it does not evaluate this as 'plenty of space'."
+   }
+  ]
+ },
+ "7-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "22-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "Plus, it has a 5 Star energy rating to help keep things efficient, and it comes in at 21990 INR.",
+    "why": "to help keep things efficient: The data only states Energy rating: 5 Star; it does not explicitly describe its efficiency benefit."
+   },
+   {
+    "text": "You've got 10 wash programs to pick from depending on what you're washing, and a 700 RPM spin speed.",
+    "why": "depending on what you're washing: The data only lists Wash programs: 10; it does not state that the programs vary by what you are washing."
+   },
+   {
+    "text": "If you're looking for a reliable washing machine, let's look at the Nuvio Cascade 8.",
+    "why": "reliable: The data does not state that the washing machine is reliable."
+   },
+   {
+    "text": "8 kg capacity for your laundry needs",
+    "why": "for your laundry needs: The data only lists Capacity: 8 kg; it does not claim this satisfies the buyer's laundry needs."
+   },
+   {
+    "text": "Top load design for easy loading",
+    "why": "for easy loading: The data only states Load type: top load; it does not claim that it provides easy loading."
+   },
+   {
+    "text": "It's a top load machine with an 8 kg capacity, making it great for everyday use.",
+    "why": "making it great for everyday use: The data does not praise the machine as 'great' or state that it is suited for everyday use."
+   }
+  ]
+ },
+ "22-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "8-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "Plus, with 12 GB of RAM and 256 GB of storage, you've got plenty of room for all your things.",
+    "why": "you've got plenty of room for all your things: The data only lists 12 GB RAM and 256 GB storage without claiming it is plenty of room for everything."
+   },
+   {
+    "text": "It's powered by a 4500 mAh battery that even supports wireless charging to make your life easier.",
+    "why": "to make your life easier: The data states wireless charging is supported, but does not claim it makes life easier."
+   },
+   {
+    "text": "You'll love how smooth everything looks on its AMOLED display, thanks to the 120 Hz refresh rate.",
+    "why": "You'll love how smooth everything looks: The data lists AMOLED and 120 Hz, but does not praise visual smoothness or buyer enjoyment."
+   },
+   {
+    "text": "Spacious 12 GB RAM and 256 GB storage",
+    "why": "Spacious: The data gives numeric RAM and storage values without describing them as spacious."
+   },
+   {
+    "text": "Reliable 4500 mAh battery with wireless charging support",
+    "why": "Reliable: The data does not describe the battery as reliable."
+   },
+   {
+    "text": "Gorgeous Rose Gold color",
+    "why": "Gorgeous: The data states the color is Rose Gold without praising it as gorgeous."
+   },
+   {
+    "text": "If you're looking for a great new phone, let me tell you about the Mirelle Aura 7.",
+    "why": "great new: The data does not state that the phone is great or new."
+   },
+   {
+    "text": "Vibrant AMOLED display with a smooth 120 Hz refresh rate",
+    "why": "Vibrant; smooth: The data lists an AMOLED display and 120 Hz refresh rate without describing them as vibrant or smooth."
+   },
+   {
+    "text": "It comes in a lovely Rose Gold shade and costs 42999 INR.",
+    "why": "lovely: The data states the color is Rose Gold without describing it as lovely."
+   }
+  ]
+ },
+ "8-agents": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "Meet the Mirelle Aura 7, a Rose Gold smartphone that brings you plenty of space with its 256 GB storage.",
+    "why": "brings you plenty of space: The data only specifies 256 GB storage, not that it provides plenty of space."
+   }
+  ]
+ },
+ "23-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "It's a front load washing machine with a handy 7 kg capacity, finished in a nice silver color.",
+    "why": "handy; nice: The data lists a 7 kg capacity and Silver color without praising them as handy or nice."
+   },
+   {
+    "text": "Looking for a reliable washing machine for your everyday laundry?",
+    "why": "reliable; for your everyday laundry: The data does not describe the washing machine as reliable or specify everyday laundry as its suitability."
+   },
+   {
+    "text": "Plus, it comes with an inverter motor to help make your wash days a bit smoother.",
+    "why": "to help make your wash days a bit smoother: The data states it has an inverter motor, but makes no claim about making wash days smoother."
+   }
+  ]
+ },
+ "23-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "9-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "Keeps things running smoothly with 8 GB of RAM and 128 GB of storage",
+    "why": "Keeps things running smoothly: Claims smooth performance, which is not stated in the product data."
+   },
+   {
+    "text": "The 4600 mAh battery is there to keep you going throughout your day.",
+    "why": "to keep you going throughout your day: Claims all-day battery life, which is not stated in the product data."
+   },
+   {
+    "text": "If you're looking for a friendly, everyday smartphone, check out the Mirelle Aura 7a in lavender.",
+    "why": "friendly, everyday: Adds praise and suitability descriptions not stated in the product data."
+   },
+   {
+    "text": "Lovely lavender color for an everyday look",
+    "why": "Lovely lavender color for an everyday look: Adds praise ('Lovely') and a styling claim ('for an everyday look') not in the product data."
+   },
+   {
+    "text": "It's got a lovely 6.3-inch display that feels super smooth thanks to the 120 Hz refresh rate.",
+    "why": "lovely ... feels super smooth thanks to: Adds praise ('lovely'), how it feels ('super smooth'), and a causal performance claim not in the product data."
+   },
+   {
+    "text": "Smooth 6.3-inch display with a 120 Hz refresh rate",
+    "why": "Smooth: Describes display performance as smooth, which is not stated in the product data."
+   },
+   {
+    "text": "Reliable 4600 mAh battery to get you through the day",
+    "why": "Reliable ... to get you through the day: Adds praise ('Reliable') and an all-day battery life claim not stated in the product data."
+   },
+   {
+    "text": "Inside, you'll find 8 GB of RAM and 128 GB of storage to hold all your favorite things.",
+    "why": "to hold all your favorite things: Claims what the storage capacity lets the buyer do, which is not stated in the product data."
+   }
+  ]
+ },
+ "9-agents": {
+  "sentences": 8,
+  "bad": []
+ },
+ "24-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "Plus, it runs quietly at just 48 dB thanks to its inverter motor, and it's got a handy child lock to keep little ones safe.",
+    "why": "runs quietly at just 48 dB thanks to its inverter motor ... handy ... to keep little ones safe: Characterizes 48 dB as quiet, attributes the noise level to the inverter motor, praises the child lock as handy, and adds a safety benefit not stated in the product data."
+   },
+   {
+    "text": "You get 24 wash programs to pick from, a 1400 RPM spin speed, and a top-notch 5 Star energy rating to keep bills low.",
+    "why": "top-notch ... to keep bills low: Adds praise ('top-notch') and a cost-savings claim ('to keep bills low') not stated in the product data."
+   },
+   {
+    "text": "Powerful 1400 RPM spin speed and energy-saving 5 Star rating",
+    "why": "Powerful ... energy-saving: Adds praise/performance claims not stated in the product data."
+   },
+   {
+    "text": "It's got a lovely black steel finish and handles a big 12 kg capacity with its front load design.",
+    "why": "lovely ... big: Adds subjective praise ('lovely') and describes the capacity as 'big', neither of which is stated in the product data."
+   },
+   {
+    "text": "Quiet 48 dB noise level and durable inverter motor",
+    "why": "Quiet ... durable: Describes the noise level as 'Quiet' and the inverter motor as 'durable', neither of which is stated in the product data."
+   },
+   {
+    "text": "Generous 12 kg capacity to handle big loads easily",
+    "why": "Generous ... to handle big loads easily: Adds praise ('Generous') and a performance/ease claim ('to handle big loads easily') not stated in the product data."
+   },
+   {
+    "text": "It's priced at 64990 INR and it's a great pick for your home.",
+    "why": "it's a great pick for your home: Adds praise and suitability advice not stated in the product data."
+   },
+   {
+    "text": "Hey, if you're looking for a reliable and roomy washing machine, you'll love the Selmark PureWash 12.",
+    "why": "reliable and roomy ... you'll love: Adds praise and reliability/size claims not stated in the product data."
+   },
+   {
+    "text": "Child lock feature for extra safety at home",
+    "why": "for extra safety at home: Adds a safety benefit and context not stated in the product data."
+   }
+  ]
+ },
+ "24-agents": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "It also includes a child lock for safety.",
+    "why": "for safety: Adds a purpose/benefit not stated in the product data."
+   }
+  ]
+ },
+ "10-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "Hey, if you're looking for a solid everyday phone, let me tell you about the Zentro Core 10 smartphone.",
+    "why": "a solid everyday phone: Adds praise and claims suitability for everyday use, which the data does not state."
+   },
+   {
+    "text": "With 4 GB of RAM and 128 GB of storage, you'll have plenty of room for your apps and files.",
+    "why": "you'll have plenty of room for your apps and files: Adds a claim about how sufficient the storage and RAM are for the buyer's apps and files, not stated in the data."
+   },
+   {
+    "text": "It's priced at 10999 INR, making it a great pick for your daily needs.",
+    "why": "making it a great pick for your daily needs: Adds praise and claims the phone suits daily needs based on its price, which the data does not state."
+   },
+   {
+    "text": "It's got a big 5200 mAh battery to keep you going, and runs on a Unisoc T616 processor.",
+    "why": "big 5200 mAh battery to keep you going: Characterizes the battery as big and claims it keeps the user going, adding praise and performance claims not in the data."
+   }
+  ]
+ },
+ "10-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "25-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "You've got 12 different wash programs to choose from, so you can easily pick the right setting for your clothes.",
+    "why": "so you can easily pick the right setting for your clothes: Claims ease of use and that the programs let the buyer pick the right setting for clothes, which is not stated in the data."
+   },
+   {
+    "text": "Plus, with a solid 1200 RPM spin speed, it helps get your garments spinning dry efficiently.",
+    "why": "solid 1200 RPM spin speed, it helps get your garments spinning dry efficiently: Adds praise (solid) and a performance claim (efficiently drying garments) not supported by the data."
+   },
+   {
+    "text": "It's a front load washer with a handy 7 kg capacity, making it a great pick for your everyday laundry needs.",
+    "why": "handy 7 kg capacity, making it a great pick for your everyday laundry needs: Adds praise (handy, great pick) and claims suitability for everyday laundry needs, which the data does not state."
+   },
+   {
+    "text": "All of this comes at a cost of 26990 INR, making it a really solid choice to help you out around the house.",
+    "why": "making it a really solid choice to help you out around the house: Adds praise (really solid choice) and a claim about what it lets the buyer do around the house, not in the data."
+   },
+   {
+    "text": "If you're looking for a dependable washing machine that fits right into your daily routine, check out the Selmark PureWash 7.",
+    "why": "a dependable washing machine that fits right into your daily routine: Adds praise (dependable) and claims suitability for a daily routine, which the data does not state."
+   }
+  ]
+ },
+ "25-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "11-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "If you're looking for a great new phone, let me tell you about the Kelvar Fold Air.",
+    "why": "great new: The product data does not state that the smartphone is great or new."
+   },
+   {
+    "text": "Big 7.6 inch OLED display with a smooth 120 Hz refresh rate",
+    "why": "Big, smooth: The data only lists a 7.6 inch display and 120 Hz refresh rate; it does not describe them as big or smooth."
+   },
+   {
+    "text": "Weighing in at 239 g, it's a solid choice priced at 99999 INR.",
+    "why": "a solid choice: This is praise and a value judgment not stated in the product data."
+   },
+   {
+    "text": "It's got a gorgeous 7.6 inch OLED display that feels super smooth thanks to the 120 Hz refresh rate.",
+    "why": "gorgeous, feels super smooth: The data does not praise the display as gorgeous or claim that it feels super smooth."
+   },
+   {
+    "text": "Plenty of room with 16 GB RAM and 512 GB storage",
+    "why": "Plenty of room: The data lists 16 GB RAM and 512 GB storage, not a subjective judgment that it provides plenty of room."
+   },
+   {
+    "text": "It features a reliable 4400 mAh battery to keep you going, and it's even got IPX8 water resistance just in case.",
+    "why": "reliable, to keep you going: The data only specifies a 4400 mAh battery; it does not state that it is reliable or describe how long it keeps you going."
+   },
+   {
+    "text": "Under the hood, you'll find a powerful Snapdragon 8 Gen 3 processor paired with 16 GB RAM and a massive 512 GB storage, so you'll never run out of space for your things.",
+    "why": "powerful, massive, so you'll never run out of space for your things: The data does not describe the processor as powerful, the storage as massive, or promise that the buyer will never run out of space."
+   }
+  ]
+ },
+ "11-agents": {
+  "sentences": 8,
+  "bad": []
+ },
+ "26-single": {
+  "sentences": 9,
+  "bad": [
+   {
+    "text": "It's a top load model with a handy 6 kg capacity, making it just right for your everyday laundry needs.",
+    "why": "handy, making it just right for your everyday laundry needs: The data only lists a 6 kg capacity; it does not call it handy or claim it suits everyday laundry needs."
+   },
+   {
+    "text": "Coming from Selmark at a price of 11990 INR, it's a really great, practical choice to make your wash days a little easier.",
+    "why": "a really great, practical choice to make your wash days a little easier: This adds praise and a performance benefit not stated in the product data."
+   },
+   {
+    "text": "If you're looking for a reliable and straightforward washing machine, let me tell you about the Selmark Solo 6.",
+    "why": "reliable and straightforward: The product data does not describe the washing machine as reliable or straightforward."
+   }
+  ]
+ },
+ "26-agents": {
+  "sentences": 5,
+  "bad": []
+ },
+ "12-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "All of this comes at a price of 19999 INR, making it a really smart pick for your daily needs.",
+    "why": "making it a really smart pick for your daily needs: Adds praise and a claim about suitability for daily needs that is not in the product data."
+   },
+   {
+    "text": "It's got plenty of space with 8 GB of RAM and 256 GB of storage for all your things.",
+    "why": "plenty of space ... for all your things: Adds an evaluation that the memory and storage are 'plenty' and claims they will hold all of the buyer's things, which is not stated in the data."
+   },
+   {
+    "text": "If you're looking for a dependable everyday phone, the Orrin Snap 4 is a great choice.",
+    "why": "a dependable everyday phone ... a great choice: Adds praise and claims about reliability and everyday suitability that are not supported by the product data."
+   },
+   {
+    "text": "You'll love snapping pictures with the sharp 108 MP main camera, and you won't have to worry about running out of juice thanks to the solid 4700 mAh battery that supports quick 45 W fast charging.",
+    "why": "You'll love snapping pictures with the sharp ... you won't have to worry about running out of juice thanks to the solid ... quick: Adds praise, emotional appeal, and performance claims ('sharp', 'won't have to worry about running out of juice', 'solid', 'quick') not stated in the data."
+   }
+  ]
+ },
+ "12-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "27-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "Convenient top load design in a lovely blue color",
+    "why": "Convenient ... lovely: Adds subjective praise ('convenient', 'lovely') not present in the product data."
+   },
+   {
+    "text": "Choose from 9 wash programs to fit your clothes",
+    "why": "to fit your clothes: Adds a claim about what the wash programs let the buyer do (fit their clothes) that is not stated in the data."
+   },
+   {
+    "text": "It's a top load model in a nice blue color with a 7.5 kg capacity, making it great for everyday loads.",
+    "why": "nice ... making it great for everyday loads: Adds subjective praise ('nice', 'great') and a suitability claim ('for everyday loads') not in the product data."
+   },
+   {
+    "text": "Affordable at 18990 INR",
+    "why": "Affordable: Adds a subjective value judgment that the price is affordable, which is not stated in the product data."
+   },
+   {
+    "text": "3 Star energy rating for efficiency",
+    "why": "for efficiency: Adds a performance claim about efficiency that is not explicitly stated in the data, which only lists a 3 Star energy rating."
+   },
+   {
+    "text": "7.5 kg capacity for your laundry needs",
+    "why": "for your laundry needs: Adds a claim that the 7.5 kg capacity meets the buyer's laundry needs, which is not stated in the product data."
+   },
+   {
+    "text": "At 18990 INR, it's a solid choice for your home.",
+    "why": "it's a solid choice for your home: Adds praise and a suitability claim ('solid choice for your home') not present in the product data."
+   },
+   {
+    "text": "You get 9 wash programs to help you take care of your clothes just right, plus a 3 Star energy rating to keep things running efficiently.",
+    "why": "to help you take care of your clothes just right ... to keep things running efficiently: Adds claims about how well the wash programs perform ('take care of your clothes just right') and efficiency ('keep things running efficiently') that are not stated in the data."
+   }
+  ]
+ },
+ "27-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "13-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "If you're looking for a reliable everyday phone, check out the Voltic Ridge smartphone in black.",
+    "why": "reliable everyday phone: The data does not state that the smartphone is reliable or intended for everyday use."
+   },
+   {
+    "text": "It's got a massive 10000 mAh battery to keep you going, plus 8 GB of RAM and 256 GB of storage for all your apps and files.",
+    "why": "massive ... to keep you going ... for all your apps and files: The data lists 10000 mAh, 8 GB RAM, and 256 GB storage, without praising the battery as massive, claiming it keeps you going, or stating it fits all your apps and files."
+   },
+   {
+    "text": "It's tough too, featuring IP69K water resistance, and weighs in at 395 g.",
+    "why": "It's tough too: The data lists IP69K water resistance, not that the device is generally tough."
+   }
+  ]
+ },
+ "13-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "28-single": {
+  "sentences": 12,
+  "bad": [
+   {
+    "text": "You've got 11 wash programs to pick from, so every fabric gets the right care.",
+    "why": "so every fabric gets the right care: The data lists 11 wash programs, not what those programs achieve for every fabric."
+   },
+   {
+    "text": "With a generous 9 kg capacity, it can easily handle big loads of laundry.",
+    "why": "generous ... it can easily handle big loads of laundry: The data states a 9 kg capacity, without praising it as generous or claiming it easily handles big loads."
+   },
+   {
+    "text": "9 kg capacity to handle your laundry with ease",
+    "why": "to handle your laundry with ease: The data does not claim the washing machine handles laundry with ease."
+   },
+   {
+    "text": "Top load design in a lovely Wine Red color",
+    "why": "lovely: The data lists the color as Wine Red without describing it as lovely."
+   },
+   {
+    "text": "If you're looking for a reliable washing machine, let me tell you about the Dovane Rinse Max.",
+    "why": "reliable: The data does not state that the washing machine is reliable."
+   },
+   {
+    "text": "Plus, it spins at 720 RPM and even comes with a child lock for peace of mind.",
+    "why": "for peace of mind: The data states the child lock is present, not the feeling or benefit it provides."
+   },
+   {
+    "text": "It's a top load model dressed in a gorgeous Wine Red color that'll look great in your home.",
+    "why": "gorgeous ... that'll look great in your home: The data lists the color as Wine Red without praising it as gorgeous or claiming it will look great in the buyer's home."
+   },
+   {
+    "text": "Child lock feature included for safety",
+    "why": "for safety: The data states Child lock: Yes, without stating a safety purpose or benefit."
+   },
+   {
+    "text": "720 RPM spin speed for drying",
+    "why": "for drying: The data lists a spin speed of 720 RPM, not that it is for drying."
+   }
+  ]
+ },
+ "28-agents": {
+  "sentences": 9,
+  "bad": []
+ },
+ "14-single": {
+  "sentences": 10,
+  "bad": [
+   {
+    "text": "Reliable 4100 mAh battery capacity to keep you going",
+    "why": "Reliable ... to keep you going: The data only states the battery capacity is 4100 mAh, not that it is reliable or how long it lasts."
+   },
+   {
+    "text": "Plus, with 3 GB of RAM and 32 GB of storage, it handles your daily needs easily.",
+    "why": "it handles your daily needs easily: The data lists RAM and storage specs without claiming how well the phone handles daily tasks."
+   },
+   {
+    "text": "If you're looking for a dependable phone, the Mirelle Swift in Red is a really nice pick.",
+    "why": "dependable phone ... is a really nice pick: The data does not describe the phone as dependable or offer a recommendation."
+   },
+   {
+    "text": "Affordable choice at just 8999 INR",
+    "why": "Affordable choice at just: The data gives the price as 8999 INR without labeling it affordable or using 'just' to imply low cost."
+   },
+   {
+    "text": "At 8999 INR, it's a friendly option for your pocket.",
+    "why": "it's a friendly option for your pocket: The data only lists the cost (8999 INR), not that it is budget-friendly."
+   },
+   {
+    "text": "Bright red color that looks great every day",
+    "why": "Bright ... that looks great every day: The data only states the color is Red, not that it is bright or looks great."
+   },
+   {
+    "text": "32 GB of storage for your apps and photos",
+    "why": "for your apps and photos: The data only states 32 GB of storage and does not specify what it is used for."
+   },
+   {
+    "text": "It's got a solid 4100 mAh battery capacity so you don't have to worry about running out of juice too fast.",
+    "why": "solid ... so you don't have to worry about running out of juice too fast: The data only provides the 4100 mAh figure, not that it is solid or prevents draining fast."
+   },
+   {
+    "text": "Smooth performance with 3 GB of RAM",
+    "why": "Smooth performance: The data lists 3 GB of RAM without claiming smooth performance."
+   }
+  ]
+ },
+ "14-agents": {
+  "sentences": 7,
+  "bad": []
+ },
+ "29-single": {
+  "sentences": 11,
+  "bad": [
+   {
+    "text": "Saves on power with a 5 Star energy rating",
+    "why": "Saves on power: The data only states the energy rating is 5 Star, not the outcome that it saves on power."
+   },
+   {
+    "text": "Equipped with an inverter motor for steady performance",
+    "why": "for steady performance: The data confirms an inverter motor is included but does not mention steady performance."
+   },
+   {
+    "text": "Generous 8 kg capacity to handle your laundry needs",
+    "why": "Generous ... to handle your laundry needs: The data only lists an 8 kg capacity, not that it is generous or suited to your laundry needs."
+   },
+   {
+    "text": "With dimensions of 60 x 56 x 85 cm, it's a practical choice for everyday use.",
+    "why": "it's a practical choice for everyday use: The data only provides the dimensions and does not call it practical or suited for everyday use."
+   },
+   {
+    "text": "If you are looking for a reliable washing machine, let us check out the Dovane Studio 8.",
+    "why": "reliable: The data does not state that the washing machine is reliable."
+   },
+   {
+    "text": "Measures 60 x 56 x 85 cm to fit your space",
+    "why": "to fit your space: The data gives the dimensions without claiming they will fit the buyer's space."
+   },
+   {
+    "text": "It features a helpful inverter motor and spins at 1400 RPM to get your clothes clean.",
+    "why": "helpful ... to get your clothes clean: The data does not call the inverter motor helpful or describe the spin speed as getting clothes clean."
+   },
+   {
+    "text": "Plus, it has a 5 Star energy rating to keep your electricity bills in check.",
+    "why": "to keep your electricity bills in check: The data states a 5 Star energy rating, not that it keeps electricity bills in check."
+   },
+   {
+    "text": "Front load design with an efficient 1400 RPM spin speed",
+    "why": "efficient: The data lists a 1400 RPM spin speed without describing it as efficient."
+   }
+  ]
+ },
+ "29-agents": {
+  "sentences": 9,
+  "bad": [
+   {
+    "text": "It features a maximum spin speed of 1400 RPM.",
+    "why": "maximum: The data lists spin speed as 1400 RPM without specifying that it is the maximum spin speed."
+   },
+   {
+    "text": "It's got an 8 kg capacity to handle your loads.",
+    "why": "to handle your loads: The data only lists an 8 kg capacity without adding a claim about handling the buyer's loads."
+   }
+  ]
+ }
+}

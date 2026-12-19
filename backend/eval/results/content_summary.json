@@ -1,0 +1,27 @@
+{
+ "products": 30,
+ "single": {
+  "coverage": 1.0,
+  "flagged_by_auditor": 0.5981308411214953,
+  "sentences_audited": 321,
+  "made_up_by_hand_labels": null,
+  "sentences_labelled": 0,
+  "published_without_review": 1.0,
+  "rewrites_per_product": 0.0,
+  "calls": 1.0,
+  "seconds": 3.8333333333333335,
+  "tokens": 476.23333333333335
+ },
+ "agents": {
+  "coverage": 1.0,
+  "flagged_by_auditor": 0.023809523809523808,
+  "sentences_audited": 252,
+  "made_up_by_hand_labels": null,
+  "sentences_labelled": 0,
+  "published_without_review": 1.0,
+  "rewrites_per_product": 1.8666666666666667,
+  "calls": 10.2,
+  "seconds": 35.52333333333333,
+  "tokens": 8081.266666666666
+ }
+}

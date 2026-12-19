@@ -1,0 +1,40 @@
+{
+  "short": {
+    "recall": 0.96,
+    "false_alarm_rate": 0.24,
+    "false_claims": 50,
+    "true_claims": 50,
+    "errors": [
+      "missed: It supports wireless charging.",
+      "false alarm: The Nova X5 is a smartphone from Zentro.",
+      "false alarm: It has a 6.5 inch AMOLED display.",
+      "false alarm: The display refreshes at 120 Hz.",
+      "false alarm: The phone weighs 212 g.",
+      "false alarm: The Orbit Pro supports wireless charging.",
+      "false alarm: The AquaSpin 8 is a front load washing machine.",
+      "false alarm: Homera makes this washing machine.",
+      "false alarm: Its maximum spin speed is listed as 1600 RPM.",
+      "false alarm: The Cascade 8 has a 5 Star energy rating.",
+      "false alarm: This is a top load washing machine from Nuvio.",
+      "missed: It has an inverter motor.",
+      "false alarm: The Rinse Plus comes in blue.",
+      "false alarm: Dovane makes the Rinse Plus."
+    ]
+  },
+  "hard": {
+    "recall": 1.0,
+    "false_alarm_rate": 0.4,
+    "false_claims": 20,
+    "true_claims": 20,
+    "errors": [
+      "false alarm: Inside, you will find the Helio G99 processor alongside 8 GB of RAM.",
+      "false alarm: Meet the Zentro Nova X5, a smartphone with 8 GB of RAM and 128 GB of storage.",
+      "false alarm: It comes with a 6.5 inch AMOLED display and a 120 Hz refresh rate.",
+      "false alarm: The 5000 mAh battery supports 33 W fast charging.",
+      "false alarm: The Kelvar Pulse 3 is an Ocean Blue smartphone with a 6000 mAh battery.",
+      "false alarm: The Voltic Ridge is a black smartphone with an IP69K water resistance rating.",
+      "false alarm: Discover the Ridge, a smartphone with a 10000 mAh battery.",
+      "false alarm: The Homera AquaSpin 8 is a silver front load washing machine with an 8 kg capacity."
+    ]
+  }
+}

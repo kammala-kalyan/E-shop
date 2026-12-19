@@ -1,0 +1,7 @@
+{
+  "product": {
+    "category": "smartphone", "name": "Lite 2", "brand": "Zentro", "cost": 7999,
+    "battery_capacity": 4000, "ram": 4, "storage": 64
+  },
+  "settings": { "tone": "professional", "temperature": 0.5 }
+}

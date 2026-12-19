@@ -1,0 +1,9 @@
+{
+  "product": {
+    "category": "washing_machine", "name": "AquaSpin 8", "brand": "Homera", "cost": 32990, "color": "Silver",
+    "capacity": 8, "load_type": "front load", "spin_speed": 1400, "wash_programs": 15, "energy_rating": "5 Star",
+    "inverter_motor": true, "child_lock": true, "noise_level": 52, "weight": 65, "warranty": 2,
+    "dimensions": "60 x 55 x 85 cm", "sku": "SKU-00310"
+  },
+  "settings": { "tone": "premium", "temperature": 0.5 }
+}

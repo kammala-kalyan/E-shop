@@ -1,0 +1,18 @@
+{
+  "short": {
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "false_claims": 50,
+    "true_claims": 50,
+    "errors": []
+  },
+  "hard": {
+    "recall": 0.95,
+    "false_alarm_rate": 0.0,
+    "false_claims": 20,
+    "true_claims": 20,
+    "errors": [
+      "missed: The convenient top load design holds 6.5 kg."
+    ]
+  }
+}

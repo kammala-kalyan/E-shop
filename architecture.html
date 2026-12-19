@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Content Platform: Architecture</title>
+<style>
+  body { margin: 0; padding: 24px; background: #fff; color: #1f2937; font-family: "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; }
+  text { fill: #1f2937; text-anchor: middle; }
+  .title { font-size: 24px; font-weight: 700; text-anchor: start; }
+  .band { fill: #f8fafc; stroke: #e2e8f0; }
+  .bt { font-size: 16px; font-weight: 700; text-anchor: start; }
+  .h { font-size: 15px; font-weight: 600; }
+  .s { font-size: 13px; fill: #4b5563; }
+  .l { font-size: 13px; fill: #374151; }
+  .left { text-anchor: start; }
+  .human { fill: #dcfce7; stroke: #16a34a; }
+  .code { fill: #e0f2fe; stroke: #0284c7; }
+  .ai { fill: #ede9fe; stroke: #7c3aed; }
+  .data { fill: #fef3c7; stroke: #d97706; }
+  .test { fill: #fff; stroke: #94a3b8; }
+  .a { fill: none; stroke: #475569; stroke-width: 1.8; marker-end: url(#ah); }
+  .back { stroke: #dc2626; stroke-dasharray: 6 4; marker-end: url(#ar); }
+  @media print { @page { size: A4 landscape; margin: 8mm; } body { padding: 0; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 1280 1466" role="img" aria-label="Architecture: admin JSON to verified product content and a grounded product chatbot">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+</defs>
+
+<text class="title" x="20" y="32">Product Content Platform: Architecture</text>
+<g>
+  <rect class="human" x="790" y="16" width="16" height="16" rx="3"/><text class="l left" x="812" y="29">Person</text>
+  <rect class="code" x="880" y="16" width="16" height="16" rx="3"/><text class="l left" x="902" y="29">Code</text>
+  <rect class="ai" x="960" y="16" width="16" height="16" rx="3"/><text class="l left" x="982" y="29">LLM</text>
+  <rect class="data" x="1035" y="16" width="16" height="16" rx="3"/><text class="l left" x="1057" y="29">Database</text>
+  <path class="a back" d="M1140 24H1176"/><text class="l left" x="1184" y="29">Send back</text>
+</g>
+
+<!-- A. Content generation -->
+<rect class="band" x="10" y="52" width="1260" height="892" rx="10"/>
+<text class="bt" x="30" y="80">A. Content generation (agentic)</text>
+
+<rect class="human" x="40" y="140" width="200" height="76" rx="8"/>
+<text class="h" x="140" y="164">1. Admin input</text><text class="s" x="140" y="184">Product JSON + settings</text><text class="s" x="140" y="202">(cost, tone, temperature)</text>
+<rect class="code" x="285" y="140" width="200" height="76" rx="8"/>
+<text class="h" x="385" y="172">2a. Injection filter</text><text class="s" x="385" y="194">Removes flagged text</text>
+<rect class="code" x="530" y="140" width="200" height="76" rx="8"/>
+<text class="h" x="630" y="172">2b. Pydantic check</text><text class="s" x="630" y="194">Types, ranges, required</text>
+<path class="code" d="M875 128L975 178L875 228L775 178Z"/>
+<text class="h" x="875" y="183">3. Valid?</text>
+<path class="a" d="M240 178H283"/><path class="a" d="M485 178H528"/><path class="a" d="M730 178H773"/>
+<path class="a back" d="M875 128V112H140V138"/><text class="l" x="508" y="104">No: show the admin which fields to fix</text>
+<path class="a" d="M875 228V264H385V338"/><text class="l" x="630" y="256">Yes</text>
+<path class="a" d="M320 216V240H140V338"/><text class="l left" x="152" y="292">Ignored automatically</text>
+<rect class="test" x="1010" y="96" width="240" height="140" rx="8"/>
+<text class="h left" x="1026" y="120">Injection filter layers</text>
+<text class="s left" x="1026" y="144">1. Clean hidden characters, HTML</text>
+<text class="s left" x="1026" y="166">2. Regex for known attack phrases</text>
+<text class="s left" x="1026" y="188">3. Classifier (Prompt Guard)</text>
+<text class="s left" x="1026" y="210">4. Prompts treat input as data</text>
+
+<rect class="data" x="40" y="340" width="200" height="76" rx="8"/>
+<text class="h" x="140" y="372">Injection log</text><text class="s" x="140" y="394">Admin sees what was removed</text>
+<rect class="code" x="285" y="340" width="200" height="76" rx="8"/>
+<text class="h" x="385" y="372">4. Save product</text><text class="s" x="385" y="394">Clean JSON + settings</text>
+<rect class="ai" x="530" y="340" width="200" height="76" rx="8"/>
+<text class="h" x="630" y="364">5. Planner agent</text><text class="s" x="630" y="384">Assigns facts to writers</text><text class="s" x="630" y="402">Few facts: shorter content</text>
+<rect class="code" x="775" y="340" width="200" height="76" rx="8"/>
+<text class="h" x="875" y="372">6. Prompt builder</text><text class="s" x="875" y="394">Dynamic prompt per writer</text>
+<rect class="data" x="1020" y="340" width="220" height="76" rx="8"/>
+<text class="h" x="1130" y="372">Admin settings</text><text class="s" x="1130" y="394">Tone + temperature</text>
+<path class="a" d="M485 378H528"/><path class="a" d="M730 378H773"/><path class="a" d="M1020 378H977"/>
+<path class="a" d="M875 416V478"/><text class="l left" x="887" y="452">One prompt per writer</text>
+<rect x="530" y="480" width="710" height="150" rx="10" fill="#fff" stroke="#7c3aed"/>
+<text class="h left" x="545" y="506">7. Writer agents</text>
+<rect x="748" y="494" width="482" height="126" rx="8" fill="none" stroke="#7c3aed" stroke-dasharray="4 4"/>
+<text class="l" x="989" y="516">Run in parallel</text>
+<rect class="ai" x="545" y="532" width="150" height="72" rx="8"/>
+<text class="h" x="620" y="562">SEO agent</text><text class="s" x="620" y="584">Checked before rest</text>
+<rect class="ai" x="758" y="532" width="148" height="72" rx="8"/>
+<text class="h" x="832" y="562">Title agent</text><text class="s" x="832" y="584">Product title</text>
+<rect class="ai" x="915" y="532" width="148" height="72" rx="8"/>
+<text class="h" x="989" y="562">Bullets agent</text><text class="s" x="989" y="584">About this item</text>
+<rect class="ai" x="1072" y="532" width="148" height="72" rx="8"/>
+<text class="h" x="1146" y="562">Body agent</text><text class="s" x="1146" y="584">Description</text>
+<path class="a" d="M695 568H746"/>
+<path class="data" d="M285 518V578A100 12 0 0 0 485 578V518"/><ellipse class="data" cx="385" cy="518" rx="100" ry="12"/>
+<text class="h" x="385" y="554">Firebase Firestore</text><text class="s" x="385" y="574">Products, content, job status</text>
+<path class="a" d="M385 416V504"/>
+<path class="a" d="M1130 630V674"/>
+<rect class="code" x="1020" y="676" width="220" height="120" rx="8"/>
+<text class="h" x="1130" y="700">8. Code checks</text>
+<text class="s left" x="1036" y="724">Placeholders and format</text>
+<text class="s left" x="1036" y="746">Coverage: all key fields used</text>
+<text class="s left" x="1036" y="768">Risky words have proof</text>
+<text class="s left" x="1036" y="788">Then fill in real values</text>
+<rect class="ai" x="775" y="698" width="200" height="76" rx="8"/>
+<text class="h" x="875" y="730">9. LLM judge</text><text class="s" x="875" y="752">Is each claim proven?</text>
+<path class="code" d="M630 686L730 736L630 786L530 736Z"/>
+<text class="h" x="630" y="733">10. All claims</text><text class="h" x="630" y="751">proven?</text>
+<rect class="code" x="285" y="698" width="200" height="76" rx="8"/>
+<text class="h" x="385" y="730">12. Publish</text><text class="s" x="385" y="752">Automatic, live on frontend</text>
+<path class="a" d="M1020 736H977"/><text class="l" x="998" y="726">Pass</text>
+<path class="a" d="M775 736H732"/><path class="a" d="M530 736H487"/><text class="l" x="508" y="726">Yes</text>
+<path class="a" d="M385 698V592"/><text class="l left" x="397" y="650">Published content</text>
+
+<rect class="code" x="530" y="850" width="200" height="76" rx="8"/>
+<text class="h" x="630" y="882">11. Mistake report</text><text class="s" x="630" y="904">Section, mistake, reason</text>
+<path class="a back" d="M630 786V848"/><text class="l left" x="642" y="822">No</text>
+<path class="a back" d="M1130 796V870H732"/><text class="l" x="930" y="862">Code check failed</text>
+<path class="a back" d="M730 906H1255V316H875V338"/><path class="a back" d="M875 316H630V338"/>
+<text class="l" x="990" y="926">Only the failed section is rewritten and rechecked (max 4 rewrites)</text>
+<text class="l" x="752" y="308">Missing field: planner</text><text class="l" x="1066" y="308">Other mistakes: prompt builder</text>
+<rect class="human" x="285" y="850" width="200" height="76" rx="8"/>
+<text class="h" x="385" y="882">13. Human review</text><text class="s" x="385" y="904">After 4 failed rewrites</text>
+<path class="a" d="M530 888H487"/><path class="a" d="M385 850V776"/><text class="l left" x="397" y="818">If approved</text>
+
+<g transform="translate(0 506)">
+<!-- B. Shopper -->
+<rect class="band" x="10" y="454" width="1260" height="242" rx="10"/>
+<text class="bt" x="30" y="482">B. Shopper and chatbot</text>
+
+<rect class="human" x="40" y="546" width="200" height="76" rx="8"/>
+<text class="h" x="140" y="578">Shopper</text><text class="s" x="140" y="600">Phone, tablet or laptop</text>
+<rect class="code" x="285" y="546" width="200" height="76" rx="8"/>
+<text class="h" x="385" y="578">Product page</text><text class="s" x="385" y="600">Specs, price, content</text>
+<rect class="human" x="530" y="546" width="200" height="76" rx="8"/>
+<text class="h" x="630" y="578">Asks the chatbot</text><text class="s" x="630" y="600">Question + product ID</text>
+<rect class="code" x="775" y="546" width="200" height="76" rx="8"/>
+<text class="h" x="875" y="578">Fetch by product ID</text><text class="s" x="875" y="600">Current product only</text>
+<rect class="ai" x="1020" y="546" width="220" height="76" rx="8"/>
+<text class="h" x="1130" y="578">LLM answers</text><text class="s" x="1130" y="600">Only from this product's data</text>
+
+<path class="a" d="M240 584H283"/><path class="a" d="M485 584H528"/><path class="a" d="M730 584H773"/><path class="a" d="M975 584H1018"/>
+<path class="a" d="M285 42H262V514H875V544"/><path class="a" d="M385 514V544"/>
+<text class="l" x="652" y="506">Product data</text>
+<path class="a" d="M1130 622V658H630V624"/><text class="l" x="880" y="680">Answer, or declines if it's not in this product's data</text>
+
+<!-- C. Evaluation -->
+<rect class="band" x="10" y="712" width="1260" height="136" rx="10"/>
+<text class="bt" x="30" y="740">C. Evaluation (run separately)</text>
+<rect class="test" x="40" y="756" width="380" height="72" rx="8"/>
+<text class="h" x="230" y="786">Content</text><text class="s" x="230" y="808">Hallucination rate + coverage: single prompt vs agents</text>
+<rect class="test" x="450" y="756" width="380" height="72" rx="8"/>
+<text class="h" x="640" y="786">LLM judge</text><text class="s" x="640" y="808">Compared with NLI on 50 false + 50 true claims</text>
+<rect class="test" x="860" y="756" width="380" height="72" rx="8"/>
+<text class="h" x="1050" y="786">Chatbot</text><text class="s" x="1050" y="808">Answerable, unanswerable and other-product questions</text>
+
+<!-- Stack -->
+<rect class="band" x="10" y="864" width="1260" height="80" rx="10"/>
+<text class="bt" x="30" y="892">Tech stack</text>
+<text class="l left" x="30" y="922">Frontend: Next.js (Vercel)   |   Backend and worker: FastAPI + LangGraph in Docker (Render)   |   Database, login: Firebase   |   Images: Cloudinary   |   LLM: Gemini API</text>
+</g>
+</svg>
+</div></body></html>

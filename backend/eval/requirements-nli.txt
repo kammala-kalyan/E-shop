@@ -1,0 +1,5 @@
+# Only needed for the NLI comparison in eval/run_judge.py
+onnxruntime
+tokenizers<1
+huggingface_hub
+numpy
