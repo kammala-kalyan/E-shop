@@ -38,7 +38,7 @@ def comparison():
 def tasks():
     """(name, share of the project in %, checks). The shares are estimates of effort."""
     return [
-        ("Architecture diagram", 5, has(ROOT / "architecture.html")),
+        ("Architecture diagram", 5, has(WEB / "public/architecture.html")),
         ("JSON validation + injection filter", 10, has(APP / "schemas.py", APP / "intake.py", APP / "injection.py")),
         ("LangGraph agents + checks", 20, has(APP / "graph.py", APP / "prompts.py", APP / "checks.py", APP / "llm.py")),
         ("Chatbot + API", 8, has(APP / "chatbot.py", APP / "main.py", APP / "service.py")),

@@ -8,7 +8,7 @@ An e-commerce demo where AI agents write each product page from the merchant's J
 
 ## How it works
 
-Open [architecture.html](architecture.html) for the full diagram.
+Open [architecture.html](frontend/public/architecture.html) for the full diagram.
 
 1. **Filter and validate.** Text that looks like a prompt injection is removed and logged. Pydantic then checks each category's fields and reports exactly what to fix.
 2. **Plan.** A planner agent assigns facts to sections. It returns only field names, so it can't introduce a claim.

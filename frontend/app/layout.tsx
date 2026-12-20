@@ -22,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav>
               <Link href="/">Shop</Link>
               <Link href="/admin">Admin</Link>
+              <a className="button" href="/architecture.html" target="_blank" aria-label="Architecture diagram (opens in a new tab)">Architecture</a>
             </nav>
           </div>
         </header>

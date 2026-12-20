@@ -58,12 +58,11 @@
 <path class="a back" d="M875 128V112H140V138"/><text class="l" x="508" y="104">No: show the admin which fields to fix</text>
 <path class="a" d="M875 228V264H385V338"/><text class="l" x="630" y="256">Yes</text>
 <path class="a" d="M320 216V240H140V338"/><text class="l left" x="152" y="292">Ignored automatically</text>
-<rect class="test" x="1010" y="96" width="240" height="140" rx="8"/>
+<rect class="test" x="1010" y="96" width="240" height="118" rx="8"/>
 <text class="h left" x="1026" y="120">Injection filter layers</text>
 <text class="s left" x="1026" y="144">1. Clean hidden characters, HTML</text>
 <text class="s left" x="1026" y="166">2. Regex for known attack phrases</text>
-<text class="s left" x="1026" y="188">3. Classifier (Prompt Guard)</text>
-<text class="s left" x="1026" y="210">4. Prompts treat input as data</text>
+<text class="s left" x="1026" y="188">3. Prompts treat input as data</text>
 
 <rect class="data" x="40" y="340" width="200" height="76" rx="8"/>
 <text class="h" x="140" y="372">Injection log</text><text class="s" x="140" y="394">Admin sees what was removed</text>
@@ -145,17 +144,15 @@
 <!-- C. Evaluation -->
 <rect class="band" x="10" y="712" width="1260" height="136" rx="10"/>
 <text class="bt" x="30" y="740">C. Evaluation (run separately)</text>
-<rect class="test" x="40" y="756" width="380" height="72" rx="8"/>
-<text class="h" x="230" y="786">Content</text><text class="s" x="230" y="808">Hallucination rate + coverage: single prompt vs agents</text>
-<rect class="test" x="450" y="756" width="380" height="72" rx="8"/>
-<text class="h" x="640" y="786">LLM judge</text><text class="s" x="640" y="808">Compared with NLI on 50 false + 50 true claims</text>
-<rect class="test" x="860" y="756" width="380" height="72" rx="8"/>
-<text class="h" x="1050" y="786">Chatbot</text><text class="s" x="1050" y="808">Answerable, unanswerable and other-product questions</text>
+<rect class="test" x="40" y="756" width="584" height="72" rx="8"/>
+<text class="h" x="332" y="786">Content</text><text class="s" x="332" y="808">Hallucination rate + coverage: single prompt vs agents</text>
+<rect class="test" x="656" y="756" width="584" height="72" rx="8"/>
+<text class="h" x="948" y="786">LLM judge</text><text class="s" x="948" y="808">Compared with NLI on 50 false + 50 true claims</text>
 
 <!-- Stack -->
 <rect class="band" x="10" y="864" width="1260" height="80" rx="10"/>
 <text class="bt" x="30" y="892">Tech stack</text>
-<text class="l left" x="30" y="922">Frontend: Next.js (Vercel)   |   Backend and worker: FastAPI + LangGraph in Docker (Render)   |   Database, login: Firebase   |   Images: Cloudinary   |   LLM: Gemini API</text>
+<text class="l left" x="30" y="922">Frontend: Next.js (Vercel)   |   Backend and worker: FastAPI + LangGraph in Docker (Render)   |   Database, login: Firebase   |   LLM: Gemini API</text>
 </g>
 </svg>
 </div></body></html>
