@@ -7,7 +7,7 @@ from langgraph.types import Command
 
 from .graph import initial_state, rendered_content
 from .intake import validate_input
-from .schemas import Tone, build_facts, load_facts
+from .schemas import Fact, build_facts, load_facts
 
 log = logging.getLogger(__name__)
 
@@ -18,10 +18,11 @@ class ProductService:
 
     def create(self, product: dict, settings: dict | None) -> dict:
         parsed, parsed_settings, removed = validate_input(product, settings)
+        facts = build_facts(parsed)
         doc = {
             "id": uuid.uuid4().hex, "created_at": datetime.now(timezone.utc).isoformat(),
             "status": "generating", "product": parsed.model_dump(mode="json"),
-            "facts": {k: f.model_dump() for k, f in build_facts(parsed).items()},
+            "facts": {k: f.model_dump() for k, f in facts.items()}, "fact_order": list(facts),
             "settings": parsed_settings.model_dump(mode="json"), "injection_log": removed,
             "sections": {}, "progress": [], "usage": [], "review": None, "error": None}
         self.store.save(doc)
@@ -32,8 +33,7 @@ class ProductService:
 
     def generate(self, product_id: str) -> None:
         doc = self.store.get(product_id)
-        facts = load_facts(doc["facts"])
-        self._run(product_id, initial_state(facts, doc["product"].get("notes"), Tone(doc["settings"]["tone"]),
+        self._run(product_id, initial_state(load_facts(doc), doc["product"].get("notes"), doc["settings"]["tone"],
                                             doc["settings"]["temperature"]))
 
     def resume_unfinished(self) -> None:
@@ -78,21 +78,29 @@ class ProductService:
             self.store.update(product_id, status="failed", error=f"{type(exc).__name__}: {exc}"[:300])
 
 
+def _rows(facts: list[Fact]) -> dict[str, list[str]]:
+    """Values by label. The items of one list share a label, so they also share a row."""
+    rows: dict[str, list[str]] = {}
+    for f in facts:
+        rows.setdefault(f.label, []).append(f.value)
+    return rows
+
+
 def product_page(doc: dict) -> dict:
     """What a shopper is allowed to see."""
-    facts = load_facts(doc["facts"])
+    facts = load_facts(doc)
     return {"id": doc["id"], "category": doc["product"]["category"], "name": facts["name"].value,
             "brand": facts["brand"].value, "cost": facts["cost"].value,
             "content": rendered_content(doc["sections"], facts),
-            "specs": [{"label": f.label, "value": f.value} for f in facts.values()
-                      if f.field not in ("name", "brand", "cost")]}
+            "specs": [{"label": label, "value": ", ".join(values)} for label, values in
+                      _rows([f for f in facts.values() if f.field not in ("name", "brand", "cost")]).items()]}
 
 
 def product_card(doc: dict) -> dict:
     """The listing card: the page's title, price and its first few key specs."""
     page = product_page(doc)
-    facts = load_facts(doc["facts"])
-    key_specs = [{"label": f.label, "value": f.value} for f in facts.values()
-                 if f.kind == "must" and f.field not in ("name", "brand", "color")]
+    facts = load_facts(doc)
+    key_specs = [{"label": label, "value": values[0]} for label, values in
+                 _rows([f for f in facts.values() if f.kind == "must" and f.field not in ("name", "brand", "color")]).items()]
     return {**{k: page[k] for k in ("id", "name", "brand", "category", "cost")},
             "title": page["content"]["title"], "specs": key_specs[:4]}

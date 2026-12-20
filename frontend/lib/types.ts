@@ -42,10 +42,9 @@ export type FormField = {
   label: string;
   kind: "must" | "table" | "internal";
   unit: string;
-  type: "string" | "integer" | "number" | "boolean";
+  type: "string" | "number";
   required: boolean;
-  options: string[] | null;
   max_length: number | null;
 };
-export type CategorySchema = { category: string; label: string; fields: FormField[] };
+export type FormSchema = { fields: FormField[]; aliases: Record<string, string>; tones: string[] };
 export type FieldError = { field: string; message: string };

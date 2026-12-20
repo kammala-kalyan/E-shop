@@ -1,17 +1,30 @@
 """Dynamic prompt builder (step 6). Plain code: it fills templates with the
 tone, the assigned facts and earlier mistakes. Safety rules are always included."""
+import re
 from typing import Literal
 
 from pydantic import BaseModel
 
 from .checks import FORMAT, render
-from .schemas import Fact, Tone
+from .schemas import UNITS, Fact
 
 TONES = {
-    Tone.professional: "Clear, neutral and precise. Full sentences, no slang, no exclamation marks.",
-    Tone.friendly: "Warm, simple, everyday words, as if helping a friend choose. Contractions are fine.",
-    Tone.premium: "Elegant and confident, with short polished sentences. No slang and no hype.",
+    "professional": "Clear, neutral and precise. Full sentences, no slang, no exclamation marks.",
+    "friendly": "Warm, simple, everyday words, as if helping a friend choose. Contractions are fine.",
+    "premium": "Elegant and confident, with short polished sentences. No slang and no hype.",
 }
+
+
+def style(tone: str, section: str = "body") -> str:
+    """Three tones have a tuned description. Any other tone is described by its own words."""
+    if tone.lower() in TONES:
+        return TONES[tone.lower()]
+    if section == "title":  # a title is only a name and facts: "Bestie Voltic Pods" would look like the brand
+        return TONES["professional"]
+    return (f"Write in this tone: {tone}. Make it easy to hear in every sentence, through greetings, interjections, "
+            "rhythm and word choice, but never through praise or a new claim about the product."
+            + (" Keep the meta_title and the keywords plain." if section == "seo" else ""))
+
 
 # Wording gets looser from left to right, but each writer has a safe upper limit.
 MAX_TEMPERATURE = {"seo": 0.3, "title": 0.4, "bullets": 0.5, "body": 0.7}
@@ -56,20 +69,27 @@ def facts_block(facts: dict[str, Fact], names: list[str]) -> str:
     lines = []
     for n in names:
         f = facts[n]
-        how = "yes/no field, describe in words" if f.is_flag else f"placeholder {{{{product.{n}}}}}"
+        how = f"placeholder {{{{product.{n}}}}}"
+        if n == "category" and re.search(r"[^s]s$", f.value):  # "running shoes", but not "dress"
+            how += '. It is plural, so write "these ... are"'
+        if f.is_flag:  # "5G" can't be described without its digit, so it may be written as it is
+            how = "yes/no field, " + (f'write "{f.label}"' if any(c.isdigit() for c in f.label) else "describe in words")
         lines.append(f"- {n}: {f.value} ({how})")
     return "\n".join(lines)
 
 
-def build_prompt(section: str, facts: dict[str, Fact], plan: dict, tone: Tone,
+def build_prompt(section: str, facts: dict[str, Fact], plan: dict, tone: str,
                  keywords: list[str], entry: dict) -> str:
-    # Every writer knows the product type, so it can say "smartphone" safely.
-    names = ["category", *plan["fields"][section]]
+    # Every writer knows what the product is: from its category ("smartphone"), or from its name
+    # when the category is a whole department. Otherwise it would write "this Clothing has a hood".
+    subject, own = plan.get("subject", "category"), plan["fields"][section]
+    names = list(dict.fromkeys([subject, *own]))
+    optional = "" if subject in own else f" ({subject} is optional)"
     parts = [
         _task(section, plan),
-        f"Style: {TONES[tone]} Style changes the wording only, never the facts.",
+        f"Style: {style(tone, section)} Style changes the wording only, never the facts.",
         f"<facts>\n{facts_block(facts, names)}\n</facts>",
-        "Use every fact listed above at least once (category is optional)." if section in ("bullets", "body") else "",
+        f"Use every fact listed above at least once{optional}." if section in ("bullets", "body") else "",
         "Allowed part names: " + ", ".join(FORMAT[section]),
     ]
     if keywords:
@@ -102,6 +122,11 @@ class Plan(BaseModel):
     body_fields: list[str]
 
 
+class OpenPlan(Plan):
+    """For any category other than the two the shop started with."""
+    buyer_receives: str
+
+
 class FieldPlacement(BaseModel):
     field: str
     section: Literal["title", "bullets", "body"]
@@ -111,6 +136,20 @@ class PlanFix(BaseModel):
     placements: list[FieldPlacement]
 
 
+def plan_schema(facts: dict[str, Fact]) -> type[Plan]:
+    return Plan if facts["category"].value.lower().replace(" ", "_") in UNITS else OpenPlan
+
+
+def subject_of(plan: Plan, facts: dict[str, Fact]) -> str:
+    """The field that can stand for the product in a sentence. "These running shoes" reads well, but
+    "this Clothing" doesn't, so a whole department is replaced by the product's name. The planner's
+    everyday word ("pair of running shoes", "jacket") is only compared here and never shown."""
+    if not isinstance(plan, OpenPlan):
+        return "category"
+    category, word = (re.sub(r"\W", "", t.lower()) for t in (facts["category"].value, (plan.buyer_receives.split() or [""])[-1]))
+    return "category" if word and category.endswith(word) else "name"
+
+
 def plan_prompt(facts: dict[str, Fact], notes: str | None) -> str:
     lines = "\n".join(f"- {f.field}: {f.value}" for f in facts.values() if f.kind == "must")
     return (f"<facts>\n{lines}\n</facts>\n\n<notes>\n{notes or 'none'}\n</notes>\n\n"
@@ -118,7 +157,10 @@ def plan_prompt(facts: dict[str, Fact], notes: str | None) -> str:
             "SEO: name, brand and the main search terms.\n"
             "Bullets: the strongest features, most important first.\n"
             "Body: every fact that tells the product's story.\n"
-            "Every fact must be in the bullets or the body.")
+            "Every fact must be in the bullets or the body."
+            + (f'\n\nCategory: "{facts["category"].value}". buyer_receives: what is in the box, in everyday words and never a '
+               'department, such as "a shirt" for "Fashion", "a lamp" for "Lamps" or "a pair of gloves" for "winter gloves".'
+               if plan_schema(facts) is OpenPlan else ""))
 
 
 def fix_prompt(missing: list[str], sections: dict[str, dict]) -> str:
@@ -158,7 +200,13 @@ class Judgement(BaseModel):
     verdicts: list[Verdict]
 
 
-def judge_prompt(facts: dict[str, Fact], items: dict[str, str]) -> str:
+def judge_prompt(facts: dict[str, Fact], items: dict[str, str], tone: str = "") -> str:
     data = "\n".join(f"- {f.field}: {f.value}" for f in facts.values())
     listed = "\n".join(f"[{i}] {render(t, facts)}" for i, t in items.items())
-    return f"<data>\n{data}\n</data>\n\n<items>\n{listed}\n</items>"
+    prompt = f"<data>\n{data}\n</data>\n\n<items>\n{listed}\n</items>"
+    if tone and tone.lower() not in TONES:
+        # Without this, the judge reads "no cap" in Gen Z slang as a claim about the product.
+        prompt += (f"\n\n<tone>\n{tone}\n</tone>\nThe items are written in this tone. Greetings, interjections, slang and figures "
+                   "of speech that say nothing about the product are style. Praise, and anything a buyer could take as a fact "
+                   "or a promise about the product, are still checked as claims.")
+    return prompt

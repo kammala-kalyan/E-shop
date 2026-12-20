@@ -43,16 +43,22 @@ def filter_text(text: str) -> tuple[str, list[str]]:
     return " ".join(kept), removed
 
 
-def filter_product(data: dict) -> tuple[dict, list[dict]]:
-    """Filter every text value. A field left empty is dropped, so Pydantic
-    will report it as missing if it was required."""
-    safe, log = {}, []
-    for key, value in data.items():
-        if isinstance(value, str):
-            text, removed = filter_text(value)
-            log += [{"field": key, "removed": r} for r in removed]
-            if not text:
-                continue
-            value = text
-        safe[key] = value
+def filter_fields(fields: list[tuple[str, object]]) -> tuple[list[tuple[str, object]], list[dict]]:
+    """Filter every field name and text value. A field left empty is dropped, so
+    Pydantic will report it as missing if it was required."""
+    safe, log = [], []
+    for name, value in fields:
+        if is_injection(name):  # merchants choose the names too
+            log.append({"field": "a field name", "removed": name})
+            continue
+        # List items are checked one by one, so a bad item doesn't take the good ones with it.
+        kept = []
+        for item in value if isinstance(value, list) else [value]:
+            if isinstance(item, str):
+                item, removed = filter_text(item)
+                log += [{"field": name, "removed": r} for r in removed]
+            if item != "":
+                kept.append(item)
+        if kept:
+            safe.append((name, kept if isinstance(value, list) else kept[0]))
     return safe, log

@@ -4,29 +4,51 @@ import { useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { token } from "@/lib/firebase";
-import type { CategorySchema, FieldError, FormField } from "@/lib/types";
+import type { FieldError, FormField, FormSchema } from "@/lib/types";
 
-const TONES = ["professional", "friendly", "premium"];
-const GROUPS: [string, string, (f: FormField) => boolean][] = [
-  ["Required", "", (f) => f.required],
-  ["Used in the description", "Leave out anything you don't know.", (f) => !f.required && f.kind === "must"],
-  ["Shown in the specs table only", "", (f) => !f.required && f.kind === "table"],
-  ["Internal, never shown", "Notes only help decide what to lead with.", (f) => !f.required && f.kind === "internal"],
+type Group = [string, string, (f: FormField) => boolean];
+const REQUIRED: Group = ["Required", "Any category works, such as running shoes or sofas.", (f) => f.required];
+const OPTIONAL: Group[] = [
+  ["Optional", "Leave out anything you don't know.", (f) => !f.required && f.kind !== "internal"],
+  ["Internal, never shown", "Notes only help decide what to lead with.", (f) => f.kind === "internal"],
 ];
 const EXAMPLE = `{
-  "product": { "category": "smartphone", "name": "…" },
-  "settings": { "tone": "friendly", "temperature": 0.5 }
+  "product": {
+    "category": "running shoes", "name": "Stride 2", "brand": "Orrin", "cost": 3499,
+    "sole": "rubber", "weight": "240 g", "machine_washable": true
+  },
+  "settings": { "tone": "playful", "temperature": 0.5 }
 }`;
 
 type Values = Record<string, string>;
+type Detail = { name: string; value: string };
+const BLANK: Detail = { name: "", value: "" };
+
+/** Lists and nested objects are shown in the form as JSON text. */
+const toText = (v: unknown) => (typeof v === "object" ? JSON.stringify(v) : String(v));
+function fromText(text: string): unknown {
+  if (!/^[[{]/.test(text)) return text;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+}
 
 /** Form inputs hold text. Convert to JSON types and drop blanks. */
-function toProduct(values: Values, schema: CategorySchema) {
-  const out: Record<string, unknown> = { category: schema.category };
-  for (const f of schema.fields) {
+function toProduct(values: Values, details: Detail[], fields: FormField[]) {
+  const out: Record<string, unknown> = {};
+  for (const f of fields) {
     const v = values[f.name]?.trim();
-    if (!v) continue;
-    out[f.name] = f.type === "boolean" ? v === "true" : f.type === "string" ? v : Number(v);
+    if (v) out[f.name] = f.type === "string" ? v : Number(v);
+  }
+  for (const d of details) {
+    const name = d.name.trim();
+    const value = d.value.trim();
+    if (!name && !value) continue;
+    if (!name || !value) throw new Error(`Fill in both boxes for "${name || value}", or clear it.`);
+    if (name in out) throw new Error(`"${name}" is listed twice.`);
+    out[name] = fromText(value);
   }
   return out;
 }
@@ -46,9 +68,9 @@ function parseJson(text: string) {
 
 export default function NewProduct() {
   const router = useRouter();
-  const [schemas, setSchemas] = useState<CategorySchema[]>([]);
-  const [category, setCategory] = useState("");
+  const [schema, setSchema] = useState<FormSchema | null>(null);
   const [values, setValues] = useState<Values>({});
+  const [details, setDetails] = useState<Detail[]>([BLANK, BLANK, BLANK]);
   const [tone, setTone] = useState("professional");
   const [temperature, setTemperature] = useState(0.5);
   const [mode, setMode] = useState<"json" | "form">("json");
@@ -60,36 +82,46 @@ export default function NewProduct() {
   useEffect(() => {
     (async () => {
       try {
-        const s = await api<CategorySchema[]>("/admin/schema", { token: await token() });
-        setSchemas(s);
-        setCategory(s[0].category);
+        setSchema(await api<FormSchema>("/admin/schema", { token: await token() }));
       } catch (e) {
         setMessage((e as ApiError).message);
       }
     })();
   }, []);
 
-  const schema = schemas.find((s) => s.category === category);
   const errorFor = (name: string) => errors.find((e) => e.field === name)?.message;
 
   function switchMode(next: "json" | "form") {
     setMessage("");
     setErrors([]);
-    if (next === "json" && schema) {
-      setJson(JSON.stringify({ product: toProduct(values, schema), settings: { tone, temperature } }, null, 2));
-    } else if (json.trim()) {
-      try {
+    try {
+      if (next === "json" && schema) {
+        setJson(JSON.stringify({ product: toProduct(values, details, schema.fields), settings: { tone, temperature } }, null, 2));
+      } else if (json.trim() && schema) {
         const { product, settings } = parseJson(json);
-        if (schemas.some((s) => s.category === product.category)) setCategory(product.category);
-        setValues(Object.fromEntries(Object.entries(product).filter(([, v]) => v !== null).map(([k, v]) => [k, String(v)])));
-        if (TONES.includes(settings.tone)) setTone(settings.tone);
+        const common: Values = {};
+        const rest: Detail[] = [];
+        for (const [key, value] of Object.entries(product)) {
+          if (value === null) continue;
+          const alias = schema.aliases[key];
+          const name = alias && !(alias in product) ? alias : key;
+          if (schema.fields.some((f) => f.name === name)) common[name] = toText(value);
+          else rest.push({ name: key, value: toText(value) });
+        }
+        setValues(common);
+        setDetails([...rest, BLANK]);
+        if (typeof settings.tone === "string") setTone(settings.tone);
         if (typeof settings.temperature === "number") setTemperature(settings.temperature);
-      } catch (e) {
-        setMessage((e as Error).message);
-        return;
       }
+    } catch (e) {
+      setMessage((e as Error).message);
+      return;
     }
     setMode(next);
+  }
+
+  function setDetail(index: number, change: Partial<Detail>) {
+    setDetails((all) => all.map((d, i) => (i === index ? { ...d, ...change } : d)));
   }
 
   async function upload(e: ChangeEvent<HTMLInputElement>) {
@@ -106,7 +138,7 @@ export default function NewProduct() {
     setErrors([]);
     setMessage("");
     try {
-      const body = mode === "json" ? parseJson(json) : { product: toProduct(values, schema), settings: { tone, temperature } };
+      const body = mode === "json" ? parseJson(json) : { product: toProduct(values, details, schema.fields), settings: { tone, temperature } };
       const { id } = await api<{ id: string }>("/admin/products", { body, token: await token() });
       router.push(`/admin/products/${id}`);
     } catch (err) {
@@ -121,25 +153,24 @@ export default function NewProduct() {
     }
   }
 
-  function input(f: FormField) {
-    const common = {
-      id: f.name,
-      value: values[f.name] ?? "",
-      "aria-invalid": !!errorFor(f.name),
-      onChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setValues((v) => ({ ...v, [f.name]: e.target.value })),
-    };
-    if (f.type === "boolean" || f.options) {
-      const options = f.options?.map((o) => [o, o]) ?? [["true", "Yes"], ["false", "No"]];
-      return (
-        <select {...common}>
-          <option value="">Not specified</option>
-          {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-      );
-    }
-    return f.type === "string"
-      ? <input {...common} maxLength={f.max_length ?? undefined} />
-      : <input {...common} type="number" step={f.type === "integer" ? 1 : "any"} />;
+  function group([title, hint, match]: Group) {
+    return (
+      <fieldset key={title}>
+        <legend>{title}</legend>
+        <p className="muted">{hint}</p>
+        <div className="grid">
+          {schema?.fields.filter(match).map((f) => (
+            <div className="field" key={f.name}>
+              <label htmlFor={f.name}>{f.label}{f.unit && ` (${f.unit})`}</label>
+              <input id={f.name} value={values[f.name] ?? ""} aria-invalid={!!errorFor(f.name)} maxLength={f.max_length ?? undefined}
+                type={f.type === "string" ? "text" : "number"} step="any"
+                onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />
+              {errorFor(f.name) && <span className="field-error">{errorFor(f.name)}</span>}
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    );
   }
 
   return (
@@ -153,38 +184,43 @@ export default function NewProduct() {
       {mode === "json" && (
         <>
           <label htmlFor="json">Product JSON</label>
-          <textarea id="json" rows={20} spellCheck={false} value={json} placeholder={EXAMPLE} onChange={(e) => setJson(e.target.value)} />
+          <p className="muted" id="json-hint">
+            Any category works. Only category, name, brand and cost are required. Every other field becomes a product detail, so
+            include the unit, such as &quot;240 g&quot;. The tone can be anything too.
+          </p>
+          <textarea id="json" aria-describedby="json-hint" rows={20} spellCheck={false} value={json} placeholder={EXAMPLE} onChange={(e) => setJson(e.target.value)} />
           <label className="file">Or choose a file<input type="file" accept=".json,application/json" onChange={upload} /></label>
         </>
       )}
 
       {mode === "form" && schema && (
         <>
-          <label className="field">Category
-            <select value={category} onChange={(e) => setCategory(e.target.value)}>
-              {schemas.map((s) => <option key={s.category} value={s.category}>{s.label}</option>)}
-            </select>
-          </label>
-          {GROUPS.map(([title, hint, match]) => (
-            <fieldset key={title}>
-              <legend>{title}</legend>
-              {hint && <p className="muted">{hint}</p>}
-              <div className="grid">
-                {schema.fields.filter(match).map((f) => (
-                  <div className="field" key={f.name}>
-                    <label htmlFor={f.name}>{f.label}{f.unit && ` (${f.unit})`}</label>
-                    {input(f)}
-                    {errorFor(f.name) && <span className="field-error">{errorFor(f.name)}</span>}
-                  </div>
-                ))}
+          {group(REQUIRED)}
+          <fieldset>
+            <legend>Product details</legend>
+            <p className="muted">
+              Add anything about the product, most important first. Include the unit, such as 240 g. For features, write yes or no.
+            </p>
+            {details.map((d, i) => (
+              <div className="detail" key={i}>
+                <input aria-label={`Detail ${i + 1}: name`} placeholder={i ? undefined : "Sole"} value={d.name}
+                  onChange={(e) => setDetail(i, { name: e.target.value })} />
+                <input aria-label={`Detail ${i + 1}: value`} placeholder={i ? undefined : "Rubber"} value={d.value}
+                  onChange={(e) => setDetail(i, { value: e.target.value })} />
+                <button type="button" className="quiet" aria-label={`Remove detail ${i + 1}`}
+                  onClick={() => setDetails((all) => all.filter((_, n) => n !== i))}>×</button>
               </div>
-            </fieldset>
-          ))}
+            ))}
+            <button type="button" className="quiet" onClick={() => setDetails((all) => [...all, BLANK])}>Add another detail</button>
+          </fieldset>
+          {OPTIONAL.map(group)}
           <fieldset>
             <legend>Writing style</legend>
+            <p className="muted">Any tone works, such as friendly, funny or poetic.</p>
             <div className="grid">
               <label className="field">Tone
-                <select value={tone} onChange={(e) => setTone(e.target.value)}>{TONES.map((t) => <option key={t}>{t}</option>)}</select>
+                <input list="tones" value={tone} maxLength={100} onChange={(e) => setTone(e.target.value)} />
+                <datalist id="tones">{schema.tones.map((t) => <option key={t} value={t} />)}</datalist>
               </label>
               <label className="field">Temperature: {temperature}
                 <input type="range" min={0} max={1} step={0.1} value={temperature} onChange={(e) => setTemperature(Number(e.target.value))} />

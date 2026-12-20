@@ -3,7 +3,7 @@ import re
 
 from .schemas import Fact
 
-PLACEHOLDER = re.compile(r"\{\{\s*product\.([a-z_]+)\s*\}\}")
+PLACEHOLDER = re.compile(r"\{\{\s*product\.([a-z0-9_]+)\s*\}\}")
 
 # section -> {part: (min count, max count, max characters after filling)}
 FORMAT = {
@@ -14,7 +14,8 @@ FORMAT = {
 }
 VISIBLE = ["title", "bullets", "body"]
 
-# Risky wording -> fields that can prove it. No fields means it is always rejected.
+# Risky wording -> fields that can prove it. The product's own data can prove it too, so "wireless"
+# is fine for wireless earbuds. None means it is always rejected, because no data can prove "best".
 RISKY = [(re.compile(p, re.I), fields) for p, fields in [
     (r"\bwater[\s-]?(proof|resistant|resistance)\b|\bsplash[\s-]?(proof|resistant)\b", ["water_resistance"]),
     (r"\b(fast|quick|rapid|turbo)[\s-]?charg\w*", ["fast_charging"]),
@@ -26,7 +27,7 @@ RISKY = [(re.compile(p, re.I), fields) for p, fields in [
     (r"\b(long[\s-]?lasting|all[\s-]?day|day[\s-]long)\b", []),
     (r"\b(eco[\s-]?friendly|sustainable|organic|non[\s-]?toxic)\b", []),
     (r"\b(best|no\.? ?1|number one|guaranteed?|perfect|ultimate|unbeatable|flawless|"
-     r"world[\s-]class|cheapest|unmatched|revolutionary)\b", []),
+     r"world[\s-]class|cheapest|unmatched|revolutionary)\b", None),
 ]]
 
 
@@ -53,14 +54,54 @@ def render(text: str, facts: dict[str, Fact]) -> str:
     return PLACEHOLDER.sub(lambda m: facts[m[1]].value if m[1] in facts else m[0], text)
 
 
+def remove_doubled_words(text: str, facts: dict[str, Fact]) -> str:
+    """Writers sometimes type a word that the value already contains. "handmade {{product.category}}"
+    would read "handmade handmade soap", and "{{product.ram}} GB RAM" would read "8 GB GB RAM"."""
+    for field in set(PLACEHOLDER.findall(text)) & facts.keys():
+        words = [re.escape(w) for w in facts[field].value.split()]
+        holder = rf"\{{\{{\s*product\.{field}\s*\}}\}}"
+        for n in range(len(words), 0, -1):  # longest overlap first
+            start, end = r"\s+".join(words[:n]), r"\s+".join(words[-n:])
+            text = re.sub(rf"(?<!\w){start}\s+({holder})", r"\1", text, flags=re.I)
+            text = re.sub(rf"({holder})\s+{end}(?!\w)", r"\1", text, flags=re.I)
+    return text
+
+
+def is_proven(pattern: re.Pattern, proof: list[str] | None, facts: dict[str, Fact]) -> bool:
+    if proof is None:
+        return False
+    # A name like "Silent Pro" proves nothing, and neither does "wireless charging: No".
+    stated = [f for f in facts.values() if f.value != "No" and f.field not in ("name", "brand")]
+    return any(f.field in proof or pattern.search(f.label) or pattern.search(f.value) for f in stated)
+
+
+def without_field_names(text: str, facts: dict[str, Fact]) -> str:
+    """Take out field names that contain a number, such as "5G" or "two-way zip".
+    The number is part of the name there, so the writer may type it."""
+    for f in facts.values():
+        if re.search(r"\d", f.label) or NUMBER_WORDS.search(f.label):
+            name = r"[\s-]+".join(map(re.escape, re.split(r"[\s-]+", f.label)))
+            text = re.sub(rf"(?<!\w){name}(?!\w)", " ", text, flags=re.I)
+    return text
+
+
+def flag_word(field: str) -> str:
+    """The word to look for when a yes/no field is described: "wireless", "inverter", "child"."""
+    return next((w for w in field.split("_") if len(w) > 2), field.replace("_", " "))
+
+
 def used_fields(items: list[dict], facts: dict[str, Fact]) -> set[str]:
-    """Valued fields count only through a placeholder. Yes/no fields have no
-    value to insert, so look for the first word of their name in the text:
-    "wireless", "inverter", "child". The judge then checks the claim itself."""
+    """A valued field counts through its placeholder, or when its exact words were
+    typed: "rubber sole". A value with digits is never typed. Yes/no fields have no
+    value to insert, so look for a word of their name in the text. The judge then
+    checks the claim itself."""
+    words = {f: re.compile(rf"(?<!\w){re.escape(x.value)}(?!\w)", re.I) for f, x in facts.items()
+             if not x.is_flag and not re.search(r"\d", x.value)}
     used = set()
     for item in items:
         used |= {f for f in PLACEHOLDER.findall(item["text"]) if f in facts}
-        used |= {f for f, x in facts.items() if x.is_flag and f.split("_")[0] in item["text"].lower()}
+        used |= {f for f, pattern in words.items() if pattern.search(item["text"])}
+        used |= {f for f, x in facts.items() if x.is_flag and flag_word(f) in item["text"].lower()}
     return used
 
 
@@ -82,11 +123,12 @@ def check_section(section: str, items: list[dict], facts: dict[str, Fact]) -> li
         bare = PLACEHOLDER.sub(" ", text)
         if "{{" in bare or "}}" in bare:
             found.append(mistake("placeholder", text, "Malformed placeholder. Use {{product.field_name}}."))
-        if re.search(r"\d", bare) or NUMBER_WORDS.search(bare):
+        counted = without_field_names(bare, facts)
+        if re.search(r"\d", counted) or NUMBER_WORDS.search(counted):
             found.append(mistake("typed_number", text, "A number was typed. Use a placeholder instead."))
         for pattern, proof in RISKY:
             hit = pattern.search(bare)
-            if hit and not any(f in facts and facts[f].value != "No" for f in proof):
+            if hit and not is_proven(pattern, proof, facts):
                 found.append(mistake("risky_word", text, f"'{hit[0]}' is not backed by the product data."))
         limit = FORMAT[section].get(item["part"], (0, 0, 0))[2]
         length = len(render(text, facts))

@@ -10,9 +10,9 @@ from app.chatbot import DECLINE, ChatAnswer, ask
 from app.graph import build_graph
 from app.llm import LLMError
 from app.schemas import build_facts
-from app.service import ProductService, product_page
+from app.service import ProductService, product_card, product_page
 from app.store import LocalStore
-from tests.test_rules import facts_for, load
+from tests.test_rules import EXPORT, facts_for, load
 
 
 class FakeLLM:
@@ -36,7 +36,8 @@ class FakeLLM:
             names = re.search(r"page: (.*)", prompt)[1].split(", ")
             return prompts.PlanFix(placements=[{"field": n, "section": "body"} for n in names])
         names = re.findall(r"^- (\w+):", prompt, re.M)
-        return prompts.Plan(title_fields=names[:2], seo_fields=names[:3], bullet_fields=names[2:], body_fields=[])
+        plan = dict(title_fields=names[:2], seo_fields=names[:3], bullet_fields=names[2:], body_fields=[])
+        return prompts.OpenPlan(**plan, buyer_receives="a pair of running shoes") if "buyer_receives" in prompt else prompts.Plan(**plan)
 
     def do_writer(self, role, prompt):
         section = role.split("_")[0]
@@ -118,6 +119,40 @@ def test_human_review_after_four_rewrites_then_approve(tmp_path):
     assert doc["review"]["mistakes"]["body"]
     service.resume_review(doc["id"], "approve")
     assert service.store.get(doc["id"])["status"] == "published"
+
+
+def test_new_category_and_tone_are_published(tmp_path):
+    llm = FakeLLM()
+    _, doc = run(tmp_path, llm, "running_shoes.json")
+    assert doc["status"] == "published", doc["error"]
+    with_tone = {r for r, p, _ in llm.seen if "like a cricket commentator" in p and r.endswith("writer")}
+    assert with_tone == {"seo_writer", "bullets_writer", "body_writer"}  # titles stay plain
+    page, card = product_page(doc), product_card(doc)
+    assert page["category"] == "running shoes" and {"label": "Sole", "value": "rubber"} in page["specs"]
+    assert [s["label"] for s in card["specs"]] == ["Upper", "Sole", "Sizes", "Machine washable"]
+
+
+def test_writers_get_the_product_name_when_the_category_is_a_department(tmp_path):
+    llm = FakeLLM()
+    service = ProductService(LocalStore(tmp_path), build_graph(llm, InMemorySaver()))
+    product, settings = load("running_shoes.json")
+    doc = service.create({**product, "category": "Footwear"}, settings)
+    service.generate(doc["id"])
+    doc = service.store.get(doc["id"])
+    assert doc["status"] == "published" and product_page(doc)["category"] == "Footwear"
+    written = [p for r, p, _ in llm.seen if r.endswith("writer")]
+    assert all("{{product.name}}" in p and "Footwear" not in p for p in written)
+
+
+def test_list_items_share_one_row_in_the_shop(tmp_path):
+    service = ProductService(LocalStore(tmp_path), build_graph(FakeLLM(), InMemorySaver()))
+    doc = service.create(EXPORT, {})
+    service.generate(doc["id"])
+    doc = service.store.get(doc["id"])
+    assert doc["status"] == "published", doc["error"]
+    features = next(s["value"] for s in product_page(doc)["specs"] if s["label"] == "Features")
+    assert features == ", ".join(EXPORT["features"])
+    assert product_card(doc)["specs"][0] == {"label": "Features", "value": "200MP primary camera"}
 
 
 def test_human_can_reject(tmp_path):

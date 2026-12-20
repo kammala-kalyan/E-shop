@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 
 from app.graph import judge_items
+from app.intake import validate_input
 from app.llm import GeminiLLM, LLMError
-from app.schemas import build_facts, product_adapter
+from app.schemas import build_facts
 from eval.judge_claims import CLAIMS, HARD_CLAIMS
 from eval.products import PRODUCTS
 
@@ -51,7 +52,7 @@ def run(check, claim_set: dict) -> dict:
     caught = missed = false_alarms = passed = 0
     errors = []
     for index, claims in claim_set.items():
-        facts = build_facts(product_adapter.validate_python(PRODUCTS[index]))
+        facts = build_facts(validate_input(PRODUCTS[index])[0])
         # Mix true and false claims so their order gives nothing away.
         mixed = sorted([(t, True) for t in claims[True]] + [(t, False) for t in claims[False]], key=lambda c: c[0][::-1])
         items = {f"c-{n}": text for n, (text, _) in enumerate(mixed)}

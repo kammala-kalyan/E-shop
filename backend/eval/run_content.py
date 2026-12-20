@@ -18,9 +18,10 @@ from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel
 
 from app.graph import build_graph, rendered_content
+from app.intake import validate_input
 from app.llm import GeminiLLM, LLMError
 from app.prompts import TONES
-from app.schemas import Tone, build_facts, product_adapter
+from app.schemas import build_facts
 from app.service import ProductService
 from app.store import LocalStore
 from eval.judge_claims import HARD_CLAIMS
@@ -70,7 +71,7 @@ def coverage(page: dict, facts) -> float:
 
 
 def facts_of(index: int):
-    return build_facts(product_adapter.validate_python(PRODUCTS[index]))
+    return build_facts(validate_input(PRODUCTS[index])[0])
 
 
 def generate(count: int):
@@ -86,7 +87,7 @@ def generate(count: int):
         try:
             if "single" not in entry:
                 data = {f.label: f.value for f in facts.values()}
-                prompt = (f"Style: {TONES[Tone(SETTINGS['tone'])]}\nWrite a title, up to 5 'About this item' bullets, a description "
+                prompt = (f"Style: {TONES[SETTINGS['tone']]}\nWrite a title, up to 5 'About this item' bullets, a description "
                           f"paragraph, an SEO title and an SEO description. Mention every detail.\n\n{json.dumps(data, indent=1)}")
                 start = time.time()
                 page, usage = llm.generate("single_prompt", BASELINE_SYSTEM, prompt, Page, SETTINGS["temperature"])

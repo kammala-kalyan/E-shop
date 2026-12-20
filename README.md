@@ -10,9 +10,9 @@ An e-commerce demo where AI agents write each product page from the merchant's J
 
 Open [architecture.html](frontend/public/architecture.html) for the full diagram.
 
-1. **Filter and validate.** Text that looks like a prompt injection is removed and logged. Pydantic then checks each category's fields and reports exactly what to fix.
-2. **Plan.** A planner agent assigns facts to sections. It returns only field names, so it can't introduce a claim.
-3. **Write.** The SEO writer runs first. Once its text is verified, the title, bullets and description writers run in parallel. They write `{{product.ram}}`, never "8 GB", and code fills in the value.
+1. **Read, filter and validate.** Any category works. Only category, name, brand and cost are required, and every other field becomes a product detail. Text that looks like a prompt injection is removed and logged, and Pydantic reports exactly what to fix.
+2. **Plan.** A planner agent assigns facts to sections, and names the item in everyday words. Code uses that word to see that a department such as "Clothing" can't stand for a jacket in a sentence. Nothing the planner returns is shown, so it can't introduce a claim.
+3. **Write.** The SEO writer runs first. Once its text is verified, the title, bullets and description writers run in parallel. They write `{{product.ram}}`, never "8 GB", and code fills in the value. The admin can ask for any tone.
 4. **Check with code.** Placeholders, typed numbers, risky words without proof, format, and whether every key fact is used.
 5. **Check with an LLM judge.** A different model labels each claim and must name the field that proves it. Code confirms that the field exists.
 6. **Repair.** Only the failed section is rewritten, with its mistakes in the prompt. Missing facts go back to the planner.
@@ -23,7 +23,7 @@ The product chatbot is not RAG: the product is already known and its data fits i
 ## Evaluation
 
 ### Single prompt vs agents
-30 made-up products, same writer model (`gemini-3.5-flash-lite`), friendly tone. The single prompt was also told to use only the data.
+30 made-up products (phones and washing machines), same writer model (`gemini-3.5-flash-lite`), friendly tone. The single prompt was also told to use only the data. Other categories and tones use the same workflow, but they aren't part of this measurement.
 
 | | Single prompt | Agents |
 |---|---|---|
@@ -57,7 +57,7 @@ The NLI model catches false claims but rejects too many true ones, which would c
 |---|---|---|
 | Workflow | LangGraph | Loops, parallel writers, checkpoints, and pausing for a human |
 | LLM | Gemini | Structured JSON output, with fallback models when one is overloaded |
-| Backend | FastAPI, Pydantic | Typed validation per product category |
+| Backend | FastAPI, Pydantic | Typed validation with clear field errors |
 | Database, login | Firebase | One document per product, and live progress in the admin portal |
 | Frontend | Next.js | Server-rendered pages, so the generated SEO text is used |
 

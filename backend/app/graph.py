@@ -13,10 +13,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send, interrupt
 
 from . import prompts
-from .checks import VISIBLE, check_section, missing_fields, mistake, render
+from .checks import VISIBLE, check_section, missing_fields, mistake, remove_doubled_words, render
 from .config import MAX_REWRITES
 from .llm import LLM
-from .schemas import Fact, Tone
+from .schemas import Fact
 
 # Section states: todo -> draft -> code_ok -> verified, or exhausted after MAX_REWRITES.
 
@@ -49,9 +49,9 @@ def _in_state(state: State, name: str) -> list[str]:
     return [s for s, e in state.get("sections", {}).items() if e["state"] == name]
 
 
-def judge_items(llm: LLM, facts: dict[str, Fact], items: dict[str, str]) -> tuple[dict[str, list[dict]], dict]:
+def judge_items(llm: LLM, facts: dict[str, Fact], items: dict[str, str], tone: str = "") -> tuple[dict[str, list[dict]], dict]:
     """Content -> JSON: return the unproven claims of each item."""
-    result, usage = llm.generate("judge", prompts.JUDGE_SYSTEM, prompts.judge_prompt(facts, items),
+    result, usage = llm.generate("judge", prompts.JUDGE_SYSTEM, prompts.judge_prompt(facts, items, tone),
                                  prompts.Judgement, 0.0)
     found: dict[str, list[dict]] = {}
     judged = set()
@@ -81,7 +81,7 @@ def build_graph(llm: LLM, checkpointer=None):
 
         must = [f for f, x in facts.items() if x.kind == "must"]
         plan, usage = llm.generate("planner", prompts.PLANNER_SYSTEM,
-                                   prompts.plan_prompt(facts, state.get("notes")), prompts.Plan, 0.2)
+                                   prompts.plan_prompt(facts, state.get("notes")), prompts.plan_schema(facts), 0.2)
 
         def valid(names):
             return [n for n in dict.fromkeys(names) if n in must]
@@ -99,6 +99,7 @@ def build_graph(llm: LLM, checkpointer=None):
         # Few facts means shorter content, so the writers have nothing to pad.
         return {
             "plan": {"fields": fields,
+                     "subject": prompts.subject_of(plan, facts),
                      "bullet_count": max(1, min(5, len(fields["bullets"]))),
                      "sentence_count": max(1, min(6, (len(fields["body"]) + 1) // 2))},
             "phase": "seo",
@@ -128,18 +129,19 @@ def build_graph(llm: LLM, checkpointer=None):
                 extra = 0 if e["state"] == "todo" else 1
                 updates[section] = {**e, "state": "todo", "rewrites": e["rewrites"] + extra,
                                     "history": list(e["history"])}
-            updates[section]["history"].append(mistake("missing_field", "", f"The fact '{field}' is missing. Include it."))
+            how = "Describe it in words." if facts[field].is_flag else f"Include it as {{{{product.{field}}}}}."
+            updates[section]["history"].append(mistake("missing_field", "", f"The fact '{field}' is missing. {how}"))
         return {"plan": {**state["plan"], "fields": fields}, "sections": updates, "missing": [],
                 "log": [f"Planner placed missing facts: {', '.join(missing)}"], "usage": [usage]}
 
     # ---------- 6. Prompt builder (code) ----------
     def prompt_builder(state: State):
-        facts, tone = _facts(state), Tone(state["tone"])
+        facts = _facts(state)
         seo = state["sections"].get("seo", {})
         # Keywords are shared only after the SEO section has passed every check.
         keywords = ([i["text"] for i in seo["items"] if i["part"] == "keyword"]
                     if seo.get("state") == "verified" else [])
-        return {"prompts": {s: prompts.build_prompt(s, facts, state["plan"], tone, keywords, state["sections"][s])
+        return {"prompts": {s: prompts.build_prompt(s, facts, state["plan"], state["tone"], keywords, state["sections"][s])
                             for s in _in_state(state, "todo")}}
 
     def to_writers(state: State):
@@ -163,11 +165,11 @@ def build_graph(llm: LLM, checkpointer=None):
     def code_checks(state: State):
         facts, found, updates = _facts(state), {}, {}
         for s in _in_state(state, "draft"):
-            errors = check_section(s, state["sections"][s]["items"], facts)
+            items = [{**i, "text": remove_doubled_words(i["text"], facts)} for i in state["sections"][s]["items"]]
+            errors = check_section(s, items, facts)
             if errors:
                 found[s] = errors
-            else:
-                updates[s] = {**state["sections"][s], "state": "code_ok"}
+            updates[s] = {**state["sections"][s], "items": items, "state": "draft" if errors else "code_ok"}
         missing = missing_fields(state["sections"], facts) if state["phase"] == "main" else []
         count = sum(map(len, found.values()))
         return {"sections": updates, "mistakes": found, "missing": missing,
@@ -183,7 +185,7 @@ def build_graph(llm: LLM, checkpointer=None):
         facts = _facts(state)
         todo = _in_state(state, "code_ok")
         items = {f"{s}-{n}": i["text"] for s in todo for n, i in enumerate(state["sections"][s]["items"])}
-        by_item, usage = judge_items(llm, facts, items)
+        by_item, usage = judge_items(llm, facts, items, state["tone"])
         found: dict[str, list[dict]] = {}
         for item_id, errors in by_item.items():
             found.setdefault(item_id.rsplit("-", 1)[0], []).extend(errors)
@@ -277,9 +279,9 @@ def build_graph(llm: LLM, checkpointer=None):
     return g.compile(checkpointer=checkpointer)
 
 
-def initial_state(facts: dict[str, Fact], notes: str | None, tone: Tone, temperature: float) -> State:
+def initial_state(facts: dict[str, Fact], notes: str | None, tone: str, temperature: float) -> State:
     return {"facts": {k: v.model_dump() for k, v in facts.items()}, "notes": notes,
-            "tone": tone.value, "temperature": temperature, "sections": {}, "mistakes": {},
+            "tone": tone, "temperature": temperature, "sections": {}, "mistakes": {},
             "missing": [], "status": "generating", "log": [], "usage": []}
 
 

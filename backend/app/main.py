@@ -14,8 +14,9 @@ from . import config
 from .chatbot import ask
 from .firebase import FirestoreStore, require_admin
 from .graph import build_graph
-from .intake import IntakeError
+from .intake import ALIASES, IntakeError
 from .llm import GeminiLLM, LLMError
+from .prompts import TONES
 from .schemas import form_schema, load_facts
 from .service import ProductService, product_card, product_page
 
@@ -93,8 +94,8 @@ def _published(request: Request, product_id: str) -> dict:
 
 @admin.get("/schema")
 def get_schema():
-    """Describes each category's fields, so the form builds itself."""
-    return form_schema()
+    """The common fields, their other names and some tones to suggest, so the form builds itself."""
+    return {"fields": form_schema(), "aliases": ALIASES, "tones": list(TONES)}
 
 
 @admin.post("/products", status_code=202)
@@ -162,7 +163,7 @@ def chat(product_id: str, body: ChatRequest, request: Request):
     visitor = request.client.host if request.client else "unknown"
     if not per_visitor.allow(visitor) or not everyone.allow("all"):
         raise HTTPException(429, "Too many questions. Please wait a minute.")
-    facts = load_facts(_published(request, product_id)["facts"])
+    facts = load_facts(_published(request, product_id))
     try:
         return ask(request.app.state.llm, facts, body.question)
     except LLMError:
